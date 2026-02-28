@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔧 ツール解説 - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .tool-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .tool-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-3px);
+        }
+        
+        .tool-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+        }
+        
+        .tool-description {
+            color: var(--color-silver);
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+        
+        .settings-table {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+        
+        .settings-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #2a2a2a;
+        }
+        
+        .settings-row:last-child { border-bottom: none; }
+        
+        .settings-label {
+            font-weight: 600;
+            color: var(--color-gold);
+        }
+        
+        .settings-value {
+            color: var(--color-silver);
+        }
+        
+        .image-section {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 12px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html" class="active">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🔧 MT4ツール解説完全版</h1>
+            <p style="font-size: 1.1rem; color: var(--color-silver); margin-top: 15px;">インジケーター、描画ツールの使い方を徹底解説。設定値から実践的な活用方法まで完全網羅。</p>
+        </div>
+
+        <!-- インジケーター -->
+        <div class="section">
+            <h2 class="section-title">📊 主要インジケーター設定値</h2>
+            
+            <div class="tool-card">
+                <div class="tool-name">移動平均線（Moving Average）</div>
+                <div class="tool-description">
+                    一定期間の平均価格を結んだライン。トレンドの方向を見極める最も基本的なインジケーター。
+                </div>
+                <div class="settings-table">
+                    <div class="settings-row">
+                        <span class="settings-label">期間（推奨）</span>
+                        <span class="settings-value">20（短期）、75（中期）、200（長期）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">種別</span>
+                        <span class="settings-value">Simple（単純）、Exponential（指数）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">適用価格</span>
+                        <span class="settings-value">Close（終値）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">シグナル</span>
+                        <span class="settings-value">ゴールデンクロス（買い）、デッドクロス（売り）</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">RSI（Relative Strength Index）</div>
+                <div class="tool-description">
+                    買われすぎ・売られすぎを数値化するオシレーター。0〜100%で表示され、70以上で買われすぎ、30以下で売られすぎ。
+                </div>
+                <div class="settings-table">
+                    <div class="settings-row">
+                        <span class="settings-label">期間（推奨）</span>
+                        <span class="settings-value">14</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">買われすぎライン</span>
+                        <span class="settings-value">70</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">売られすぎライン</span>
+                        <span class="settings-value">30</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">適用価格</span>
+                        <span class="settings-value">Close（終値）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">使い方</span>
+                        <span class="settings-value">レンジ相場で威力発揮、ダイバージェンスに注目</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">MACD（Moving Average Convergence Divergence）</div>
+                <div class="tool-description">
+                    2つの移動平均線の差から勢いとトレンドを測るインジケーター。ゴールデンクロス・デッドクロスが明確。
+                </div>
+                <div class="settings-table">
+                    <div class="settings-row">
+                        <span class="settings-label">短期EMA</span>
+                        <span class="settings-value">12</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">長期EMA</span>
+                        <span class="settings-value">26</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">シグナルライン</span>
+                        <span class="settings-value">9</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">シグナル</span>
+                        <span class="settings-value">MACDがシグナルを上抜け＝買い、下抜け＝売り</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">ボリンジャーバンド（Bollinger Bands）</div>
+                <div class="tool-description">
+                    移動平均線を中心に標準偏差で引いたバンド。価格の大部分（約95%）が±2σ内に収まる。
+                </div>
+                <div class="settings-table">
+                    <div class="settings-row">
+                        <span class="settings-label">期間（推奨）</span>
+                        <span class="settings-value">20</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">偏差</span>
+                        <span class="settings-value">2</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">適用価格</span>
+                        <span class="settings-value">Close（終値）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">使い方</span>
+                        <span class="settings-value">±2σタッチで反転狙い、スクイーズ後のエクスパンションに注目</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">一目均衡表（Ichimoku Kinko Hyo）</div>
+                <div class="tool-description">
+                    日本生まれの複合インジケーター。雲、転換線、基準線、先行スパン、遅行スパンで構成。
+                </div>
+                <div class="settings-table">
+                    <div class="settings-row">
+                        <span class="settings-label">転換線</span>
+                        <span class="settings-value">9期間（短期トレンド）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">基準線</span>
+                        <span class="settings-value">26期間（中期トレンド）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">先行スパン</span>
+                        <span class="settings-value">52期間（長期トレンド）</span>
+                    </div>
+                    <div class="settings-row">
+                        <span class="settings-label">シグナル</span>
+                        <span class="settings-value">雲抜け、三役好転（最強買いシグナル）</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 描画ツール -->
+        <div class="section">
+            <h2 class="section-title">✏️ 描画ツールの使い方</h2>
+            
+            <div class="tool-card">
+                <div class="tool-name">水平線（Horizontal Line）</div>
+                <div class="tool-description">
+                    サポート・レジスタンスラインを引くための基本ツール。重要な価格帯に引いて反転ポイントを予測。
+                </div>
+                <ul style="padding-left: 40px; margin-top: 15px; color: var(--color-silver);">
+                    <li>ツールバーの「─」アイコンをクリック</li>
+                    <li>チャート上の重要な高値・安値をクリック</li>
+                    <li>ダブルクリックで設定変更（色・太さ・スタイル）</li>
+                </ul>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">トレンドライン（Trend Line）</div>
+                <div class="tool-description">
+                    安値と安値、または高値と高値を結んでトレンドの方向を可視化。ブレイクアウトのタイミングを計る。
+                </div>
+                <ul style="padding-left: 40px; margin-top: 15px; color: var(--color-silver);">
+                    <li>ツールバーの「／」アイコンをクリック</li>
+                    <li>上昇トレンド：2つの安値を結ぶ</li>
+                    <li>下降トレンド：2つの高値を結ぶ</li>
+                    <li>3点目でタッチしたら強いトレンドライン</li>
+                </ul>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">フィボナッチリトレースメント</div>
+                <div class="tool-description">
+                    押し目・戻り目の候補を予測するツール。38.2%と61.8%が特に重要。
+                </div>
+                <img src="https://www.genspark.ai/api/files/s/NRhvPj8y" alt="フィボナッチ" class="image-section">
+                <ul style="padding-left: 40px; margin-top: 15px; color: var(--color-silver);">
+                    <li>ツールバーの「フィボナッチ」アイコンをクリック</li>
+                    <li>上昇トレンド：安値から高値へドラッグ</li>
+                    <li>下降トレンド：高値から安値へドラッグ</li>
+                    <li>23.6%, 38.2%, 50%, 61.8%, 78.6%のラインが自動表示</li>
+                </ul>
+            </div>
+
+            <div class="tool-card">
+                <div class="tool-name">チャネルライン（Channel）</div>
+                <div class="tool-description">
+                    トレンドラインと平行なラインを引いて価格の通り道を可視化。上限・下限で反転を狙う。
+                </div>
+                <ul style="padding-left: 40px; margin-top: 15px; color: var(--color-silver);">
+                    <li>ツールバーの「平行チャネル」アイコンをクリック</li>
+                    <li>まずトレンドラインを引く（2点クリック）</li>
+                    <li>3点目で平行ラインの位置を決定</li>
+                    <li>価格がチャネル内で推移する限りトレンド継続</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- チャートパターン認識 -->
+        <div class="section">
+            <h2 class="section-title">🔍 チャートパターン認識</h2>
+            <img src="https://www.genspark.ai/api/files/s/7e3FjHOU" alt="チャートパターン" class="image-section">
+            <div class="tool-card">
+                <div class="tool-name">主要チャートパターン</div>
+                <div class="tool-description">
+                    実際のチャートでこれらのパターンを見つけたら描画ツールでマーク！
+                </div>
+                <ul style="padding-left: 40px; margin-top: 15px; color: var(--color-silver); line-height: 2;">
+                    <li><strong>ダブルトップ・ダブルボトム：</strong> 水平線でネックラインを引く</li>
+                    <li><strong>ヘッドアンドショルダーズ：</strong> 3つの山の谷を水平線で結ぶ</li>
+                    <li><strong>三角形パターン：</strong> トレンドラインで上限・下限を引く</li>
+                    <li><strong>フラッグ：</strong> チャネルラインで旗の形を描く</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- アラート設定 -->
+        <div class="section">
+            <h2 class="section-title">🔔 アラート設定</h2>
+            <div class="tool-card">
+                <div class="tool-name">価格アラートの設定方法</div>
+                <div class="tool-description">
+                    重要な価格帯に到達したら通知を受け取れます。チャートを見続ける必要がなくなります。
+                </div>
+                <ol style="padding-left: 40px; margin-top: 15px; color: var(--color-silver); line-height: 2;">
+                    <li>ターミナル（Ctrl+T）を開く</li>
+                    <li>「アラート」タブを選択</li>
+                    <li>右クリック→「作成」</li>
+                    <li>通貨ペア、価格、アクション（音・メール）を設定</li>
+                    <li>「OK」をクリックして完了</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

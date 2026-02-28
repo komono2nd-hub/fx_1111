@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📰 為替ニュース - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+            --color-blue: #00BFFF;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .news-grid {
+            display: grid;
+            gap: 30px;
+        }
+        
+        .news-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .news-card:hover {
+            border-color: var(--color-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        
+        .news-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .news-date {
+            color: var(--color-silver);
+            font-size: 0.9rem;
+        }
+        
+        .news-tag {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .news-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+        
+        .news-content {
+            color: var(--color-silver);
+            line-height: 1.8;
+            font-size: 1.05rem;
+            margin-bottom: 20px;
+        }
+        
+        .learning-point {
+            background: rgba(255, 215, 0, 0.1);
+            border-left: 4px solid var(--color-gold);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+        
+        .learning-point-title {
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .learning-point-content {
+            color: var(--color-silver);
+            line-height: 1.7;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+            .news-title { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html" class="active">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>📰 為替ニュース - 2026年2月版</h1>
+            <p style="font-size: 1.1rem; color: var(--color-silver); margin-top: 15px;">最新の為替動向とFX学習ポイントを解説。ニュースから相場の流れを読み取る力を養いましょう。</p>
+        </div>
+
+        <div class="news-grid">
+            <!-- ニュース1 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月25日</span>
+                    <span class="news-tag">USD/JPY</span>
+                </div>
+                <h2 class="news-title">ドル円、155〜157円のレンジで推移継続</h2>
+                <div class="news-content">
+                    <p>ドル円は2026年2月に入ってから155円〜157円のレンジ相場が継続している。米連邦準備制度理事会（FRB）が慎重な利下げスタンスを維持する一方、日本銀行は段階的な利上げを継続する見通しが強まっており、方向感の乏しい展開となっている。</p>
+                    <p style="margin-top: 15px;">市場関係者は「米国経済の底堅さがドルを下支えしているが、日本の利上げ期待が円安進行を抑制している」と分析。当面はレンジ相場が続くとの見方が優勢だ。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        レンジ相場では<strong>RSI</strong>や<strong>ストキャスティクス</strong>などのオシレーター系インジケーターが有効。サポート（155円）とレジスタンス（157円）を意識した逆張りトレードが基本戦略となります。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ニュース2 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月23日</span>
+                    <span class="news-tag">日銀政策</span>
+                </div>
+                <h2 class="news-title">日銀、2026年も利上げ継続の見通し</h2>
+                <div class="news-content">
+                    <p>日本銀行は2026年も段階的な利上げを継続する見通しであることが関係者の話で明らかになった。2025年に開始した政策金利の引き上げを着実に進め、年内に0.5%程度まで引き上げる可能性が高い。</p>
+                    <p style="margin-top: 15px;">植田和男総裁は「経済・物価情勢が見通し通りに推移すれば、引き続き政策金利を引き上げていく」と述べており、市場では年内2〜3回の利上げを織り込み始めている。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        <strong>金利政策</strong>は為替相場に最も大きな影響を与える要因。利上げ→通貨高、利下げ→通貨安が基本。日銀の利上げは円高要因となるため、ドル円では売り（ショート）のチャンスを探る戦略が有効です。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ニュース3 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月20日</span>
+                    <span class="news-tag">FRB政策</span>
+                </div>
+                <h2 class="news-title">FRB、2026年の利下げ回数は1〜2回の予測</h2>
+                <div class="news-content">
+                    <p>米連邦準備制度理事会（FRB）は2026年の利下げ回数について、1〜2回にとどまる見通しとなった。当初は3回の利下げが見込まれていたが、米国経済の底堅さとインフレ懸念の再燃により、慎重なスタンスが強まっている。</p>
+                    <p style="margin-top: 15px;">パウエル議長は「データ次第だが、急いで利下げする必要はない」と述べ、慎重な金融政策運営を示唆。市場は6月と12月の2回の利下げをメインシナリオとして織り込んでいる。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        <strong>FOMC（連邦公開市場委員会）</strong>は年8回開催され、米ドルに最も影響を与えるイベント。発表前後は<strong>ボラティリティ</strong>が急上昇するため、初心者はポジションを持たないことが鉄則です。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ニュース4 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月18日</span>
+                    <span class="news-tag">テクニカル分析</span>
+                </div>
+                <h2 class="news-title">ドル円チャート分析：200日移動平均線が支持線に</h2>
+                <div class="news-content">
+                    <p>ドル円は200日移動平均線（155.50円付近）が強力なサポートラインとして機能している。2月に入って3度この水準で反発しており、テクニカル的に強い支持を確認。</p>
+                    <p style="margin-top: 15px;">一方、157円付近には2025年12月の高値が位置しており、レジスタンスとして意識されている。チャート分析では、155.50円を割り込むと153円方向への調整が警戒される一方、157円を明確に上抜ければ160円を目指す展開が予想される。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        <strong>200日移動平均線</strong>は長期トレンドを示す最重要ライン。これを上回っていれば上昇トレンド、下回っていれば下降トレンド。サポート・レジスタンスとして機能することが多く、ブレイクアウトのポイントを見極める際の重要な目安となります。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ニュース5 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月15日</span>
+                    <span class="news-tag">経済指標</span>
+                </div>
+                <h2 class="news-title">2026年3月の主要経済指標カレンダー</h2>
+                <div class="news-content">
+                    <p><strong>3月7日（金）：</strong> 米雇用統計（NFP）<br>
+                    <strong>3月12日（水）：</strong> 米CPI（消費者物価指数）<br>
+                    <strong>3月18-19日（火水）：</strong> FOMC（米金融政策決定会合）<br>
+                    <strong>3月19日（水）：</strong> 日銀金融政策決定会合<br>
+                    <strong>3月26日（水）：</strong> 米GDP速報値</p>
+                    <p style="margin-top: 15px;">3月は重要イベントが集中する月。特にFOMCと日銀会合が同日開催される19日は、ドル円が大きく動く可能性が高い。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        <strong>経済指標カレンダー</strong>は毎月必ずチェック！特に<strong>米雇用統計（毎月第1金曜）</strong>、<strong>CPI</strong>、<strong>FOMC</strong>は市場を大きく動かす最重要イベント。発表前後は急激な価格変動が起きるため、リスク管理を徹底しましょう。
+                    </div>
+                </div>
+            </div>
+
+            <!-- ニュース6 -->
+            <div class="news-card">
+                <div class="news-meta">
+                    <span class="news-date">2026年2月12日</span>
+                    <span class="news-tag">市場心理</span>
+                </div>
+                <h2 class="news-title">リスクオン・リスクオフと為替の関係</h2>
+                <div class="news-content">
+                    <p>2026年2月の為替市場は「リスクオン」と「リスクオフ」の間で揺れ動いている。米株式市場が史上最高値を更新する中、投資家のリスク選好度が高まる「リスクオン」局面ではドル円が上昇。一方、地政学リスクや経済不安が高まる「リスクオフ」局面では円が買われ、ドル円が下落する展開が続いている。</p>
+                    <p style="margin-top: 15px;">市場では「VIX指数（恐怖指数）」が投資家心理の目安として注目されており、VIXが20を超えるとリスクオフ、15を下回るとリスクオンと判断される。</p>
+                </div>
+                <div class="learning-point">
+                    <div class="learning-point-title">💡 FX学習ポイント</div>
+                    <div class="learning-point-content">
+                        <strong>リスクオン・リスクオフ</strong>は為替相場を動かす重要な要因。<br>
+                        • リスクオン（株高）＝ドル円↑、クロス円↑<br>
+                        • リスクオフ（株安）＝ドル円↓、クロス円↓、円買い<br>
+                        株式市場の動きと為替は連動することが多いため、S&P500やNYダウの動向も併せてチェックしましょう。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

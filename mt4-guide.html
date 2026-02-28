@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🖥️ MT4/MT5完全ガイド - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 40px 20px; }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-silver);
+            margin-bottom: 20px;
+        }
+        
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .section-content {
+            color: var(--color-silver);
+            line-height: 1.8;
+            font-size: 1.05rem;
+        }
+        
+        .layout-image {
+            width: 100%;
+            max-width: 900px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 12px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .ascii-art {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 12px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            color: var(--color-green);
+            overflow-x: auto;
+            white-space: pre;
+            margin: 20px 0;
+        }
+        
+        .shortcut-box {
+            background: var(--bg-secondary);
+            padding: 15px 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 4px solid var(--color-gold);
+        }
+        
+        .shortcut-key {
+            font-weight: 700;
+            color: var(--color-gold);
+            font-size: 1.1rem;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #2a2a2a, var(--bg-secondary));
+            color: var(--color-gold);
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            border: 1px solid #3a3a3a;
+        }
+        
+        td {
+            padding: 12px;
+            border: 1px solid #2a2a2a;
+            color: var(--color-silver);
+        }
+        
+        tr:hover { background: rgba(255, 215, 0, 0.05); }
+        
+        .step-list {
+            list-style: none;
+            counter-reset: step-counter;
+        }
+        
+        .step-list li {
+            counter-increment: step-counter;
+            padding: 15px 20px 15px 60px;
+            margin-bottom: 15px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            position: relative;
+        }
+        
+        .step-list li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            width: 35px;
+            height: 35px;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+            .ascii-art { font-size: 0.7rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html" class="active">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🖥️ MT4/MT5完全ガイド</h1>
+            <p class="hero-description">MetaTrader 4/5の使い方を基礎から徹底解説。画面レイアウト、注文方法、便利機能をマスターしましょう。</p>
+        </div>
+
+        <!-- MT4とMT5の比較 -->
+        <div class="section">
+            <h2 class="section-title">📊 MT4とMT5の比較</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>項目</th>
+                        <th>MT4</th>
+                        <th>MT5</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>リリース年</strong></td>
+                        <td>2005年</td>
+                        <td>2010年</td>
+                    </tr>
+                    <tr>
+                        <td><strong>時間足</strong></td>
+                        <td>9種類</td>
+                        <td>21種類</td>
+                    </tr>
+                    <tr>
+                        <td><strong>インジケーター</strong></td>
+                        <td>30種類</td>
+                        <td>38種類</td>
+                    </tr>
+                    <tr>
+                        <td><strong>注文方式</strong></td>
+                        <td>4種類</td>
+                        <td>6種類（ストップリミット追加）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>両建て</strong></td>
+                        <td>可能</td>
+                        <td>不可（ネッティング方式）</td>
+                    </tr>
+                    <tr>
+                        <td><strong>EA（自動売買）</strong></td>
+                        <td>豊富</td>
+                        <td>少ない</td>
+                    </tr>
+                    <tr>
+                        <td><strong>推奨</strong></td>
+                        <td>FX初心者・EA利用者</td>
+                        <td>株式・先物取引も行う方</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- 画面レイアウト -->
+        <div class="section">
+            <h2 class="section-title">🖼️ MT4画面レイアウト</h2>
+            <div class="section-content">
+                <p>MT4の基本画面は以下の4つのエリアで構成されています：</p>
+                <div class="ascii-art">┌─────────────────────────────────────────────────────────────────────┐
+│ メニューバー: ファイル 表示 挿入 チャート ツール ウィンドウ ヘルプ   │
+├───────────────────────────────────────────────────────────────────────┤
+│ ツールバー: [新規注文] [ラインツール] [インジケーター] [時間足]       │
+├──────────────┬────────────────────────────────────────────────────────┤
+│              │                                                        │
+│ [気配値表示]  │                                                        │
+│ Market Watch │              チャートエリア（中央）                      │
+│ USDJPY 156.00│                                                        │
+│ EURUSD 1.0850│              ローソク足チャートが表示される領域           │
+│              │                                                        │
+│──────────────│                                                        │
+│              │                                                        │
+│[ナビゲーター] │                                                        │
+│ 口座          │                                                        │
+│ インジケーター│                                                        │
+│ EA           │                                                        │
+│ スクリプト    │                                                        │
+└──────────────┴────────────────────────────────────────────────────────┘
+│ ターミナル: [取引] [履歴] [ニュース] [アラート] [メールボックス]      │
+│ 保有ポジション・注文履歴などが表示される                               │
+└─────────────────────────────────────────────────────────────────────┘</div>
+                <img src="https://www.genspark.ai/api/files/s/DmCLg14f" alt="MT4レイアウト" class="layout-image">
+            </div>
+        </div>
+
+        <!-- ナビゲーターの使い方 -->
+        <div class="section">
+            <h2 class="section-title">🧭 ナビゲーターの表示方法</h2>
+            <div class="section-content">
+                <p>ナビゲーターは口座情報、インジケーター、EA（エキスパートアドバイザー）などにアクセスできる重要なパネルです。</p>
+                <div class="shortcut-box">
+                    <div class="shortcut-key">Ctrl + N</div>
+                    <p style="margin-top: 10px; color: var(--color-silver);">ナビゲーターの表示/非表示を切り替え</p>
+                </div>
+                <img src="https://www.genspark.ai/api/files/s/bpdfYgU0" alt="ナビゲーター" class="layout-image">
+                <p style="margin-top: 20px;"><strong>ナビゲーターでできること：</strong></p>
+                <ul style="margin-top: 10px; padding-left: 40px;">
+                    <li>口座の切り替え</li>
+                    <li>インジケーターをチャートにドラッグ&ドロップ</li>
+                    <li>EAをチャートに適用</li>
+                    <li>カスタムスクリプトの実行</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- ターミナルの使い方 -->
+        <div class="section">
+            <h2 class="section-title">📟 ターミナルの表示方法</h2>
+            <div class="section-content">
+                <p>ターミナルは保有ポジション、注文履歴、口座残高などを確認できる重要なパネルです。</p>
+                <div class="shortcut-box">
+                    <div class="shortcut-key">Ctrl + T</div>
+                    <p style="margin-top: 10px; color: var(--color-silver);">ターミナルの表示/非表示を切り替え</p>
+                </div>
+                <img src="https://www.genspark.ai/api/files/s/HJkZCzvR" alt="ターミナル" class="layout-image">
+                <p style="margin-top: 20px;"><strong>ターミナルのタブ：</strong></p>
+                <ul style="margin-top: 10px; padding-left: 40px;">
+                    <li><strong>取引：</strong> 現在の保有ポジション、未決注文</li>
+                    <li><strong>履歴：</strong> 過去の取引履歴</li>
+                    <li><strong>ニュース：</strong> 経済ニュース配信</li>
+                    <li><strong>アラート：</strong> 価格アラート設定</li>
+                    <li><strong>メールボックス：</strong> ブローカーからのメッセージ</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 注文の出し方 -->
+        <div class="section">
+            <h2 class="section-title">📝 注文の出し方</h2>
+            <div class="section-content">
+                <div class="shortcut-box">
+                    <div class="shortcut-key">F9</div>
+                    <p style="margin-top: 10px; color: var(--color-silver);">新規注文画面を開く</p>
+                </div>
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">1. 成行注文（Market Execution）</h3>
+                <p>現在の市場価格で即座に約定する注文方法。</p>
+                <ol class="step-list" style="margin-top: 15px;">
+                    <li>F9を押して注文画面を開く</li>
+                    <li>通貨ペアを選択</li>
+                    <li>ロット数を入力</li>
+                    <li>「成行売り」または「成行買い」をクリック</li>
+                </ol>
+
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">2. 指値注文（Limit Order）</h3>
+                <p>指定した価格になったら約定する注文。現在価格より<strong>有利な価格</strong>で設定。</p>
+                <ul style="margin-top: 10px; padding-left: 40px;">
+                    <li><strong>買い指値（Buy Limit）：</strong> 現在価格より安い価格で買い注文</li>
+                    <li><strong>売り指値（Sell Limit）：</strong> 現在価格より高い価格で売り注文</li>
+                </ul>
+
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">3. 逆指値注文（Stop Order）</h3>
+                <p>指定した価格になったら約定する注文。現在価格より<strong>不利な価格</strong>で設定。</p>
+                <ul style="margin-top: 10px; padding-left: 40px;">
+                    <li><strong>買い逆指値（Buy Stop）：</strong> 現在価格より高い価格で買い注文（ブレイクアウト狙い）</li>
+                    <li><strong>売り逆指値（Sell Stop）：</strong> 現在価格より安い価格で売り注文（損切り）</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- チャートの基本操作 -->
+        <div class="section">
+            <h2 class="section-title">📊 チャートの基本操作</h2>
+            <div class="section-content">
+                <h3 style="color: var(--color-gold); margin-bottom: 15px;">時間足の変更</h3>
+                <p>ツールバーから以下の時間足を選択できます：</p>
+                <ul style="margin-top: 10px; padding-left: 40px;">
+                    <li>M1（1分足）、M5（5分足）、M15（15分足）、M30（30分足）</li>
+                    <li>H1（1時間足）、H4（4時間足）</li>
+                    <li>D1（日足）、W1（週足）、MN（月足）</li>
+                </ul>
+
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">拡大・縮小</h3>
+                <div class="shortcut-box">
+                    <div class="shortcut-key">+ キー / - キー</div>
+                    <p style="margin-top: 10px; color: var(--color-silver);">チャートの拡大・縮小</p>
+                </div>
+
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">スクロール</h3>
+                <p>チャート上でマウスをドラッグして過去のデータを確認できます。</p>
+            </div>
+        </div>
+
+        <!-- テンプレートの保存 -->
+        <div class="section">
+            <h2 class="section-title">💾 テンプレートの保存・読込</h2>
+            <div class="section-content">
+                <p>お気に入りのインジケーター設定やチャートデザインを保存して、他のチャートに適用できます。</p>
+                
+                <h3 style="color: var(--color-gold); margin-top: 20px; margin-bottom: 15px;">保存方法</h3>
+                <ol class="step-list">
+                    <li>チャート上で右クリック</li>
+                    <li>「定型チャート」→「定型として保存」を選択</li>
+                    <li>テンプレート名を入力して保存</li>
+                </ol>
+
+                <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">読込方法</h3>
+                <ol class="step-list">
+                    <li>チャート上で右クリック</li>
+                    <li>「定型チャート」→保存したテンプレート名を選択</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

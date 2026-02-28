@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✏️ クイズ - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        .quiz-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #2a2a2a;
+        }
+        .question-number {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+        }
+        .question-text {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+        .choices {
+            display: grid;
+            gap: 15px;
+        }
+        .choice {
+            background: linear-gradient(135deg, #2a2a2a, var(--bg-secondary));
+            border: 2px solid #3a3a3a;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        .choice:hover {
+            border-color: var(--color-gold);
+            transform: translateX(5px);
+        }
+        .choice.correct {
+            border-color: var(--color-green);
+            background: rgba(0, 255, 136, 0.1);
+        }
+        .choice.wrong {
+            border-color: var(--color-red);
+            background: rgba(255, 68, 68, 0.1);
+        }
+        .score-display {
+            position: fixed;
+            top: 80px;
+            right: 20px;
+            background: rgba(26,26,26,0.95);
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: 2px solid var(--color-gold);
+            z-index: 999;
+        }
+        .score {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            text-align: center;
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html" class="active">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="score-display">
+        <div class="score" id="score">0</div>
+        <div style="text-align: center; color: var(--color-silver); font-size: 0.9rem;">正解数</div>
+    </div>
+
+    <div class="container">
+        <div class="hero">
+            <h1>✏️ 実践問題集</h1>
+            <p style="font-size: 1.1rem; color: var(--color-silver); margin-top: 15px;">FXの知識を実践問題で確認しましょう！</p>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number">問題 1</div>
+            <div class="question-text">陽線（緑色のローソク足）は何を表しますか？</div>
+            <div class="choices">
+                <div class="choice" onclick="answer(this, true)">始値より終値が高い</div>
+                <div class="choice" onclick="answer(this, false)">始値より終値が低い</div>
+                <div class="choice" onclick="answer(this, false)">価格が変動しなかった</div>
+                <div class="choice" onclick="answer(this, false)">売り注文が多かった</div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number">問題 2</div>
+            <div class="question-text">上昇トレンドの定義は？</div>
+            <div class="choices">
+                <div class="choice" onclick="answer(this, true)">高値と安値が共に切り上がっている</div>
+                <div class="choice" onclick="answer(this, false)">高値だけが切り上がっている</div>
+                <div class="choice" onclick="answer(this, false)">価格が横ばいである</div>
+                <div class="choice" onclick="answer(this, false)">取引量が増加している</div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number">問題 3</div>
+            <div class="question-text">RSIが70以上の時、何を意味しますか？</div>
+            <div class="choices">
+                <div class="choice" onclick="answer(this, true)">買われすぎ（売りシグナル候補）</div>
+                <div class="choice" onclick="answer(this, false)">売られすぎ（買いシグナル候補）</div>
+                <div class="choice" onclick="answer(this, false)">トレンドが強い</div>
+                <div class="choice" onclick="answer(this, false)">ボラティリティが高い</div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number">問題 4</div>
+            <div class="question-text">ゴールデンクロスとは？</div>
+            <div class="choices">
+                <div class="choice" onclick="answer(this, true)">短期MAが長期MAを下から上に突き抜けること</div>
+                <div class="choice" onclick="answer(this, false)">短期MAが長期MAを上から下に突き抜けること</div>
+                <div class="choice" onclick="answer(this, false)">RSIが50を上回ること</div>
+                <div class="choice" onclick="answer(this, false)">ボリンジャーバンドが収縮すること</div>
+            </div>
+        </div>
+
+        <div class="quiz-card">
+            <div class="question-number">問題 5</div>
+            <div class="question-text">サポートラインとは？</div>
+            <div class="choices">
+                <div class="choice" onclick="answer(this, true)">価格が下落する際に下支えとなる価格帯</div>
+                <div class="choice" onclick="answer(this, false)">価格が上昇する際に抵抗となる価格帯</div>
+                <div class="choice" onclick="answer(this, false)">移動平均線のこと</div>
+                <div class="choice" onclick="answer(this, false)">トレンドラインのこと</div>
+            </div>
+        </div>
+
+        <p style="text-align: center; color: var(--color-gold); font-size: 1.2rem; margin-top: 40px;">
+            📝 この簡易版クイズは5問です。<br>
+            完全版（21問：4択10問+描画11問）は別途用意されています。
+        </p>
+    </div>
+
+    <script>
+        let score = 0;
+        const answered = new Set();
+
+        function answer(element, isCorrect) {
+            const card = element.closest('.quiz-card');
+            const questionNum = card.querySelector('.question-number').textContent;
+            
+            if (answered.has(questionNum)) return;
+            answered.add(questionNum);
+
+            if (isCorrect) {
+                element.classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = score;
+                localStorage.setItem('fxmaster_quiz_score', score);
+            } else {
+                element.classList.add('wrong');
+                const choices = card.querySelectorAll('.choice');
+                choices.forEach(choice => {
+                    if (choice.getAttribute('onclick').includes('true')) {
+                        choice.classList.add('correct');
+                    }
+                });
+            }
+
+            const choices = card.querySelectorAll('.choice');
+            choices.forEach(choice => {
+                choice.style.pointerEvents = 'none';
+            });
+        }
+
+        const savedScore = localStorage.getItem('fxmaster_quiz_score');
+        if (savedScore) {
+            score = parseInt(savedScore);
+            document.getElementById('score').textContent = score;
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📖 読解編 - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            min-height: calc(100vh - 70px);
+        }
+        
+        .progress-header {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .progress-bar-container {
+            width: 100%;
+            height: 20px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold), #FFA500);
+            transition: width 0.5s ease;
+            box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        
+        .character {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 30px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .character-avatar {
+            font-size: 4rem;
+        }
+        
+        .character-bubble {
+            flex: 1;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 15px;
+            position: relative;
+        }
+        
+        .character-bubble::before {
+            content: '';
+            position: absolute;
+            left: -10px;
+            top: 20px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid var(--bg-secondary);
+        }
+        
+        .character-name {
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 5px;
+        }
+        
+        .character-text {
+            color: var(--color-silver);
+            line-height: 1.6;
+        }
+        
+        .question-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 30px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .unit-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .question-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .question-text {
+            font-size: 1.3rem;
+            color: #fff;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .choices {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .choice {
+            background: linear-gradient(135deg, #2a2a2a, var(--bg-secondary));
+            border: 2px solid #3a3a3a;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.1rem;
+        }
+        
+        .choice:hover {
+            border-color: var(--color-gold);
+            transform: translateX(5px);
+        }
+        
+        .choice.selected {
+            border-color: var(--color-gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .choice.correct {
+            border-color: var(--color-green);
+            background: rgba(0, 255, 136, 0.1);
+            animation: pulse 0.5s;
+        }
+        
+        .choice.wrong {
+            border-color: var(--color-red);
+            background: rgba(255, 68, 68, 0.1);
+            animation: shake 0.5s;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            display: none;
+        }
+        
+        .feedback.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .feedback.correct {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--color-green);
+        }
+        
+        .feedback.wrong {
+            background: rgba(255, 68, 68, 0.1);
+            border: 2px solid var(--color-red);
+        }
+        
+        .feedback-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .feedback.correct .feedback-title { color: var(--color-green); }
+        .feedback.wrong .feedback-title { color: var(--color-red); }
+        
+        .feedback-text {
+            color: var(--color-silver);
+            line-height: 1.6;
+        }
+        
+        .video-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.3s;
+        }
+        
+        .video-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        .btn-next {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 12px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        
+        .btn-next:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        .btn-next:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+        
+        .result-screen {
+            text-align: center;
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 60px 30px;
+            border: 3px solid var(--color-gold);
+        }
+        
+        .result-title {
+            font-size: 3rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 30px;
+        }
+        
+        .result-score {
+            font-size: 5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .result-rank {
+            font-size: 4rem;
+            margin-bottom: 30px;
+        }
+        
+        .result-message {
+            font-size: 1.3rem;
+            color: var(--color-silver);
+            margin-bottom: 40px;
+        }
+        
+        .result-actions {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn-retry, .btn-home {
+            padding: 15px 40px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border: none;
+        }
+        
+        .btn-retry {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+        }
+        
+        .btn-home {
+            background: var(--bg-secondary);
+            color: var(--color-silver);
+            border: 2px solid var(--color-silver);
+        }
+        
+        .btn-retry:hover, .btn-home:hover {
+            transform: translateY(-3px);
+        }
+        
+        .unit-complete {
+            background: rgba(0, 255, 136, 0.1);
+            border: 2px solid var(--color-green);
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .unit-complete-title {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--color-green);
+            margin-bottom: 15px;
+        }
+        
+        .unit-complete-text {
+            font-size: 1.2rem;
+            color: var(--color-silver);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+            .result-score { font-size: 3rem; }
+            .result-rank { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html" class="active">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container" id="app">
+        <!-- 進捗バー -->
+        <div class="progress-header">
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%;"></div>
+            </div>
+            <div class="progress-text" id="progressText">問題 0 / 15</div>
+        </div>
+
+        <!-- キャラクター -->
+        <div class="character" id="character" style="display: none;">
+            <div class="character-avatar">👨‍🏫</div>
+            <div class="character-bubble">
+                <div class="character-name">FXサブロウ先生</div>
+                <div class="character-text" id="characterText"></div>
+            </div>
+        </div>
+
+        <!-- 問題エリア -->
+        <div id="questionArea"></div>
+
+        <!-- 結果画面 -->
+        <div id="resultScreen" style="display: none;"></div>
+    </div>
+
+    <script>
+        const questions = [
+            // UNIT 1: ローソク足の基本（5問）
+            { unit: 'UNIT 1: ローソク足の基本', question: '緑色のローソク足（陽線）は何を表しますか？', choices: ['始値より終値が高い', '始値より終値が低い', '価格が変動しなかった', '売り注文が多かった'], correctText: '始値より終値が高い', explanation: '陽線（緑/白）は、その時間帯で価格が上昇したことを示します。始値より終値が高い状態です。', videoId: '72wBEMEyhmg' },
+            { unit: 'UNIT 1: ローソク足の基本', question: 'ローソク足の「上ヒゲ」が長い場合は何を意味しますか？', choices: ['一時的に高値まで上がったが売り圧力で押し戻された', '買い圧力が非常に強い', '価格が下落している', '取引量が少ない'], correctText: '一時的に高値まで上がったが売り圧力で押し戻された', explanation: '上ヒゲが長いローソク足は高値を試したが売り圧力で押し戻されたことを示します。', videoId: '72wBEMEyhmg' },
+            { unit: 'UNIT 1: ローソク足の基本', question: '「ピンバー」とはどんなローソク足ですか？', choices: ['実体が小さく、長いヒゲが一方にある', '実体が非常に大きい', '上下のヒゲが同じ長さ', '実体とヒゲがない'], correctText: '実体が小さく、長いヒゲが一方にある', explanation: 'ピンバーは実体が小さく片側に長いヒゲがあるローソク足。反転のシグナルとして重要。', videoId: '72wBEMEyhmg' },
+            { unit: 'UNIT 1: ローソク足の基本', question: '「包み足（アウトサイドバー）」とはどんなパターンですか？', choices: ['前のローソク足を完全に包み込む大きなローソク足', '前のローソク足と同じサイズ', '前のローソク足より小さいローソク足', 'ヒゲのないローソク足'], correctText: '前のローソク足を完全に包み込む大きなローソク足', explanation: '包み足は前ローソク足の高値・安値を完全に包む。トレンド転換の強いシグナル。', videoId: '72wBEMEyhmg' },
+            { unit: 'UNIT 1: ローソク足の基本', question: '実体がほとんどなく上下のヒゲが長い十字型を何と言いますか？', choices: ['同事線（ドージ）', '陽線', '大陰線', 'ピンバー'], correctText: '同事線（ドージ）', explanation: '同事線（ドージ）は始値と終値がほぼ同じ十字型。市場の迷いや転換点を示す。', videoId: '72wBEMEyhmg' },
+            
+            // UNIT 2: ダウ理論（5問）
+            { unit: 'UNIT 2: ダウ理論', question: '上昇トレンドとはどういう状態ですか？', choices: ['高値と安値が共に切り上がっている', '価格が横ばいである', '高値だけが切り上がっている', '安値だけが切り下がっている'], correctText: '高値と安値が共に切り上がっている', explanation: 'ダウ理論: HH（高値切上）＋HL（安値切上）＝上昇トレンド', videoId: 'SBI4l38L4Z0' },
+            { unit: 'UNIT 2: ダウ理論', question: '上昇トレンドが崩れるサインは何ですか？', choices: ['直近の安値（HL）を下回った', '直近の高値を上回った', '価格が横ばいになった', '取引量が増加した'], correctText: '直近の安値（HL）を下回った', explanation: '上昇トレンドはHLが崩れたとき（安値がHLではなくLLになったとき）に転換が疑われる。', videoId: 'SBI4l38L4Z0' },
+            { unit: 'UNIT 2: ダウ理論', question: '「押し目」とは何ですか？', choices: ['上昇トレンド中の一時的な下落', '下降トレンドの加速', 'レンジ相場の始まり', '高値更新のこと'], correctText: '上昇トレンド中の一時的な下落', explanation: '押し目は上昇トレンド中の一時的な価格下落。押し目買いはトレンドフォローの基本。', videoId: 'SBI4l38L4Z0' },
+            { unit: 'UNIT 2: ダウ理論', question: 'ダウ理論の「主要トレンド」はどの期間を指しますか？', choices: ['数ヶ月から数年', '数分から数時間', '1日から1週間', '1時間から数時間'], correctText: '数ヶ月から数年', explanation: 'ダウ理論の主要トレンドは数ヶ月〜数年。中期（数週間〜数ヶ月）・短期（数日〜数週間）もある。', videoId: 'SBI4l38L4Z0' },
+            { unit: 'UNIT 2: ダウ理論', question: 'トレンド転換で使う「チャールズ・ダウ」の理論で、高値と安値が「切り下がる」パターンを何といいますか？', choices: ['下降トレンド（LH+LL）', '上昇トレンド（HH+HL）', 'レンジ相場', '横ばい相場'], correctText: '下降トレンド（LH+LL）', explanation: 'LH（高値切下）＋LL（安値切下）＝下降トレンド。売り目線でトレードする。', videoId: 'SBI4l38L4Z0' },
+            
+            // UNIT 3: チャートパターン（5問）
+            { unit: 'UNIT 3: チャートパターン', question: '「ダブルトップ」が示すシグナルは何ですか？', choices: ['天井圏での反転（売りシグナル）', '底値圏での反転（買いシグナル）', 'トレンド継続のシグナル', 'レンジ相場の始まり'], correctText: '天井圏での反転（売りシグナル）', explanation: 'ダブルトップは2回同じ水準で跳ね返された天井パターン。ネックライン割れで下落開始。', videoId: 'SFpfxV2QZfI' },
+            { unit: 'UNIT 3: チャートパターン', question: '「ヘッドアンドショルダーズ」のネックラインとは何ですか？', choices: ['左肩・頭・右肩の間の谷を結ぶライン', '3つの山の頂点を結ぶライン', '移動平均線のこと', '水平サポートライン'], correctText: '左肩・頭・右肩の間の谷を結ぶライン', explanation: 'H&Sのネックラインは左肩と右肩の間の谷（安値）を結ぶライン。割れると下落確定。', videoId: 'SFpfxV2QZfI' },
+            { unit: 'UNIT 3: チャートパターン', question: '「上昇三角形」の特徴は何ですか？', choices: ['水平なレジスタンスと切り上がるサポートで形成される', '水平なサポートと切り下がるレジスタンスで形成される', '2本の平行なラインで形成される', 'V字型の底値パターン'], correctText: '水平なレジスタンスと切り上がるサポートで形成される', explanation: '上昇三角形はレジスタンスが水平、サポートが切り上がる。上方ブレイクで上昇継続。', videoId: 'SFpfxV2QZfI' },
+            { unit: 'UNIT 3: チャートパターン', question: '「フラッグパターン」とはどのようなパターンですか？', choices: ['急騰・急落後の小さな逆行動き', '長期的な価格横ばい', '二度山のパターン', 'V字型の反転パターン'], correctText: '急騰・急落後の小さな逆行動き', explanation: 'フラッグはトレンド中の一時的な逆行。強いトレンド継続のシグナル。ブレイクでエントリー。', videoId: 'SFpfxV2QZfI' },
+            { unit: 'UNIT 3: チャートパターン', question: '「ダブルボトム」の完成条件は何ですか？', choices: ['2回目の安値後にネックラインを上抜けた時', '2回安値を付けた時点', '下ヒゲが2回出た時', '安値が切り上がった時'], correctText: '2回目の安値後にネックラインを上抜けた時', explanation: 'ダブルボトムはネックライン（2谷の間の山）を上抜けて初めて完成。そこが買いエントリー。', videoId: 'SFpfxV2QZfI' }
+        ];
+        
+        let currentQuestion = 0;
+        let score = 0;
+        let shuffledQuestions = [];
+        
+        function shuffleArray(arr) {
+            const shuffled = [...arr];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+        
+        function prepareQuestions() {
+            shuffledQuestions = questions.map(q => {
+                const shuffledChoices = shuffleArray(q.choices);
+                const correctIndex = shuffledChoices.indexOf(q.correctText);
+                return { ...q, shuffledChoices, correctIndex };
+            });
+        }
+        
+        function updateProgress() {
+            const percent = (currentQuestion / questions.length) * 100;
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = `問題 ${currentQuestion} / ${questions.length}`;
+        }
+        
+        function showCharacter(text) {
+            document.getElementById('character').style.display = 'flex';
+            document.getElementById('characterText').textContent = text;
+        }
+        
+        function showQuestion() {
+            const q = shuffledQuestions[currentQuestion];
+            const questionArea = document.getElementById('questionArea');
+            
+            let html = `
+                <div class="question-card">
+                    <span class="unit-badge">${q.unit}</span>
+                    <div class="question-number">問題 ${currentQuestion + 1}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="choices">
+            `;
+            
+            q.shuffledChoices.forEach((choice, index) => {
+                html += `<div class="choice" onclick="selectChoice(${index})">${choice}</div>`;
+            });
+            
+            html += `
+                    </div>
+                    <div class="feedback" id="feedback"></div>
+                    <button class="btn-next" id="btnNext" onclick="nextQuestion()" disabled>次へ →</button>
+                </div>
+            `;
+            
+            questionArea.innerHTML = html;
+            updateProgress();
+            
+            // キャラクター登場
+            if (currentQuestion === 0) {
+                showCharacter('こんにちは！FXサブロウ先生です。一緒にチャート読解力を鍛えましょう！');
+            } else if (currentQuestion === 5) {
+                showCharacter('UNIT 1完了！次はダウ理論に挑戦だ！');
+            } else if (currentQuestion === 10) {
+                showCharacter('UNIT 2完了！最後はチャートパターンだ！');
+            }
+        }
+        
+        let selectedIndex = null;
+        
+        function selectChoice(index) {
+            if (selectedIndex !== null) return;
+            
+            selectedIndex = index;
+            const q = shuffledQuestions[currentQuestion];
+            const choices = document.querySelectorAll('.choice');
+            const feedback = document.getElementById('feedback');
+            const btnNext = document.getElementById('btnNext');
+            
+            choices.forEach((choice, i) => {
+                if (i === index) {
+                    if (i === q.correctIndex) {
+                        choice.classList.add('correct');
+                        feedback.classList.add('correct', 'show');
+                        feedback.innerHTML = `
+                            <div class="feedback-title">✅ 正解！</div>
+                            <div class="feedback-text">${q.explanation}</div>
+                            ${q.videoId ? `<a href="https://www.youtube.com/watch?v=${q.videoId}" target="_blank" class="video-link">📺 関連動画を見る</a>` : ''}
+                        `;
+                        score += 10;
+                        createConfetti();
+                    } else {
+                        choice.classList.add('wrong');
+                        choices[q.correctIndex].classList.add('correct');
+                        feedback.classList.add('wrong', 'show');
+                        feedback.innerHTML = `
+                            <div class="feedback-title">❌ 不正解</div>
+                            <div class="feedback-text">正解は「${q.correctText}」です。<br>${q.explanation}</div>
+                            ${q.videoId ? `<a href="https://www.youtube.com/watch?v=${q.videoId}" target="_blank" class="video-link">📺 関連動画を見る</a>` : ''}
+                        `;
+                    }
+                }
+            });
+            
+            btnNext.disabled = false;
+        }
+        
+        function createConfetti() {
+            for (let i = 0; i < 30; i++) {
+                const confetti = document.createElement('div');
+                confetti.textContent = ['🎉', '⭐', '💫', '✨'][Math.floor(Math.random() * 4)];
+                confetti.style.position = 'fixed';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = Math.random() * 20 + 20 + 'px';
+                confetti.style.animation = `fall ${Math.random() * 2 + 2}s linear`;
+                confetti.style.zIndex = '9999';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 4000);
+            }
+        }
+        
+        const style = document.createElement('style');
+        style.textContent = '@keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }';
+        document.head.appendChild(style);
+        
+        function nextQuestion() {
+            currentQuestion++;
+            selectedIndex = null;
+            
+            if (currentQuestion < questions.length) {
+                // ユニット完了チェック
+                if (currentQuestion === 5 || currentQuestion === 10) {
+                    showUnitComplete();
+                } else {
+                    showQuestion();
+                }
+            } else {
+                showResult();
+            }
+        }
+        
+        function showUnitComplete() {
+            const questionArea = document.getElementById('questionArea');
+            const unitNumber = currentQuestion === 5 ? 1 : 2;
+            questionArea.innerHTML = `
+                <div class="unit-complete">
+                    <div class="unit-complete-title">🎉 UNIT ${unitNumber} 完了！</div>
+                    <div class="unit-complete-text">素晴らしい！次のユニットに進みましょう。</div>
+                    <button class="btn-next" onclick="showQuestion()">次のユニットへ →</button>
+                </div>
+            `;
+        }
+        
+        function showResult() {
+            const percent = (score / 150) * 100;
+            let rank, rankEmoji, message;
+            
+            if (percent >= 90) {
+                rank = 'S';
+                rankEmoji = '🏆';
+                message = '完璧です！プロトレーダーの素質があります！';
+            } else if (percent >= 80) {
+                rank = 'A';
+                rankEmoji = '🥇';
+                message = '素晴らしい！チャート読解力が高いです！';
+            } else if (percent >= 70) {
+                rank = 'B';
+                rankEmoji = '🥈';
+                message = '良い成績です！もう少しで完璧！';
+            } else if (percent >= 60) {
+                rank = 'C';
+                rankEmoji = '🥉';
+                message = '合格です！復習して知識を固めましょう。';
+            } else {
+                rank = 'D';
+                rankEmoji = '📚';
+                message = 'もう一度チャレンジしてみましょう！';
+            }
+            
+            const resultScreen = document.getElementById('resultScreen');
+            resultScreen.innerHTML = `
+                <div class="result-screen">
+                    <div class="result-title">🎉 完了！</div>
+                    <div class="result-score">${score}点</div>
+                    <div class="result-rank">${rankEmoji} ランク${rank}</div>
+                    <div class="result-message">${message}</div>
+                    <div class="result-actions">
+                        <button class="btn-retry" onclick="retry()">もう一度挑戦 🔄</button>
+                        <a href="index.html" class="btn-home">ホームへ戻る 🏠</a>
+                    </div>
+                </div>
+            `;
+            
+            document.getElementById('questionArea').style.display = 'none';
+            document.getElementById('character').style.display = 'none';
+            resultScreen.style.display = 'block';
+            
+            // LocalStorageに保存
+            localStorage.setItem('fxmaster_reading_score', score);
+        }
+        
+        function retry() {
+            currentQuestion = 0;
+            score = 0;
+            prepareQuestions();
+            document.getElementById('resultScreen').style.display = 'none';
+            document.getElementById('questionArea').style.display = 'block';
+            showQuestion();
+        }
+        
+        // 初期化
+        prepareQuestions();
+        showQuestion();
+    </script>
+</body>
+</html>

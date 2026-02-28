@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎥 動画教材 - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+            --color-blue: #00BFFF;
+            --glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand span:first-child {
+            font-size: 1.5rem;
+        }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--color-silver);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover {
+            color: var(--color-gold);
+        }
+        
+        nav a.active {
+            color: var(--color-gold);
+            font-weight: 700;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-silver);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .progress-bar-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid var(--color-gold);
+            position: relative;
+        }
+        
+        .progress-text {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 10px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 20px;
+            background: var(--bg-secondary);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold), #FFA500);
+            transition: width 0.5s ease;
+            box-shadow: var(--glow-gold);
+        }
+        
+        .chapter {
+            margin-bottom: 50px;
+        }
+        
+        .chapter-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--color-gold);
+        }
+        
+        .chapter-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        
+        .level-badge {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+        
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+            gap: 30px;
+        }
+        
+        .video-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .video-card.watched {
+            border-color: var(--color-gold);
+            box-shadow: 0 0 20px rgba(255,215,0,0.3);
+        }
+        
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+        
+        .video-card:hover .video-thumbnail {
+            transform: scale(1.05);
+        }
+        
+        .video-content {
+            padding: 20px;
+        }
+        
+        .video-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+        
+        .video-meta {
+            display: flex;
+            gap: 15px;
+            font-size: 0.9rem;
+            color: #888;
+            margin-bottom: 15px;
+        }
+        
+        .video-description {
+            font-size: 0.95rem;
+            color: var(--color-silver);
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .tag {
+            background: linear-gradient(135deg, #2a2a2a, var(--bg-secondary));
+            color: var(--color-gold);
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            border: 1px solid #3a3a3a;
+        }
+        
+        .video-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+        }
+        
+        .btn-primary:hover {
+            box-shadow: var(--glow-gold);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background: var(--bg-secondary);
+            color: var(--color-silver);
+            border: 2px solid var(--color-silver);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--color-gold);
+            color: var(--color-gold);
+        }
+        
+        .btn-secondary.watched {
+            background: var(--color-green);
+            color: var(--bg-primary);
+            border-color: var(--color-green);
+        }
+        
+        @media (max-width: 768px) {
+            .video-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            nav ul {
+                font-size: 0.75rem;
+                gap: 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html" class="active">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>🎥 動画教材 - SABAI SABAI FX 厳選12本</h1>
+            <p class="hero-description">SABAI SABAI FX（チャンネル登録者数10万人超）の厳選動画で、プロが教えるチャート読解力を身につけましょう。</p>
+            <div class="progress-bar-container">
+                <div class="progress-text">視聴済み: <span id="watchedCount">0</span>/12本</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2 class="chapter-title">第1章: チャートの基礎</h2>
+                <span class="level-badge">Level 1 ⭐</span>
+            </div>
+            <div class="video-grid">
+                <div class="video-card" data-video-id="72wBEMEyhmg">
+                    <img src="https://i.ytimg.com/vi/72wBEMEyhmg/hqdefault.jpg" alt="ローソク足の見方" class="video-thumbnail" onclick="openVideo('72wBEMEyhmg')">
+                    <div class="video-content">
+                        <h3 class="video-title">📊 ローソク足の見方 完全ガイド</h3>
+                        <div class="video-meta">
+                            <span>⏱ 18分</span>
+                            <span>👁 273,343回視聴</span>
+                        </div>
+                        <p class="video-description">始値・終値・高値・安値の4本値、陽線・陰線の意味、10パターンのローソク足形状を解説</p>
+                        <div class="tags">
+                            <span class="tag">ローソク足の4本値</span>
+                            <span class="tag">陽線・陰線の意味</span>
+                            <span class="tag">ピンバー・包み足10種</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=72wBEMEyhmg" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('72wBEMEyhmg')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="SBI4l38L4Z0">
+                    <img src="https://i.ytimg.com/vi/SBI4l38L4Z0/hqdefault.jpg" alt="ダウ理論" class="video-thumbnail" onclick="openVideo('SBI4l38L4Z0')">
+                    <div class="video-content">
+                        <h3 class="video-title">📈 ダウ理論 完全ガイド</h3>
+                        <div class="video-meta">
+                            <span>⏱ 25分</span>
+                            <span>👁 505,000回視聴</span>
+                        </div>
+                        <p class="video-description">FX最重要理論のダウ理論を基礎から応用まで完全解説</p>
+                        <div class="tags">
+                            <span class="tag">上昇・下降トレンドの定義</span>
+                            <span class="tag">HH/HL/LH/LL</span>
+                            <span class="tag">トレンド転換の見方</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=SBI4l38L4Z0" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('SBI4l38L4Z0')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="BiTHwEW63Ck">
+                    <img src="https://i.ytimg.com/vi/BiTHwEW63Ck/hqdefault.jpg" alt="水平線・トレンドライン" class="video-thumbnail" onclick="openVideo('BiTHwEW63Ck')">
+                    <div class="video-content">
+                        <h3 class="video-title">📏 水平線・トレンドライン・チャネルの引き方</h3>
+                        <div class="video-meta">
+                            <span>⏱ 30分</span>
+                            <span>👁 74,137回視聴</span>
+                        </div>
+                        <p class="video-description">永久保存版！ライン分析の全てを実演ガイド付きで解説</p>
+                        <div class="tags">
+                            <span class="tag">サポート・レジスタンス</span>
+                            <span class="tag">水平線の引き方</span>
+                            <span class="tag">チャネルの使い方</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=BiTHwEW63Ck" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('BiTHwEW63Ck')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="SWFWqjsXX7M">
+                    <img src="https://i.ytimg.com/vi/SWFWqjsXX7M/hqdefault.jpg" alt="フィボナッチ" class="video-thumbnail" onclick="openVideo('SWFWqjsXX7M')">
+                    <div class="video-content">
+                        <h3 class="video-title">🔢 フィボナッチの引き方と押し目の見極め方</h3>
+                        <div class="video-meta">
+                            <span>⏱ 16分</span>
+                            <span>👁 80,351回視聴</span>
+                        </div>
+                        <p class="video-description">初心者必須のフィボナッチリトレースメントの正しい使い方</p>
+                        <div class="tags">
+                            <span class="tag">フィボナッチの起点・終点</span>
+                            <span class="tag">38.2%と61.8%の重要性</span>
+                            <span class="tag">ダウ理論との組み合わせ</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=SWFWqjsXX7M" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('SWFWqjsXX7M')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2 class="chapter-title">第2章: テクニカル分析応用</h2>
+                <span class="level-badge">Level 2 ⭐⭐</span>
+            </div>
+            <div class="video-grid">
+                <div class="video-card" data-video-id="xZwp8deVRHk">
+                    <img src="https://i.ytimg.com/vi/xZwp8deVRHk/hqdefault.jpg" alt="フィボナッチチャネル" class="video-thumbnail" onclick="openVideo('xZwp8deVRHk')">
+                    <div class="video-content">
+                        <h3 class="video-title">📡 フィボナッチチャネルの使い方</h3>
+                        <div class="video-meta">
+                            <span>⏱ 17分</span>
+                            <span>👁 35,931回視聴</span>
+                        </div>
+                        <p class="video-description">値幅を予測するフィボナッチチャネルの使い方</p>
+                        <div class="tags">
+                            <span class="tag">値幅の予測方法</span>
+                            <span class="tag">複数タイムフレーム活用</span>
+                            <span class="tag">TP設定への応用</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=xZwp8deVRHk" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('xZwp8deVRHk')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="SFpfxV2QZfI">
+                    <img src="https://i.ytimg.com/vi/SFpfxV2QZfI/hqdefault.jpg" alt="チャートパターン" class="video-thumbnail" onclick="openVideo('SFpfxV2QZfI')">
+                    <div class="video-content">
+                        <h3 class="video-title">🔀 ダウ理論×チャートパターン4選</h3>
+                        <div class="video-meta">
+                            <span>⏱ 14分</span>
+                            <span>👁 46,841回視聴</span>
+                        </div>
+                        <p class="video-description">ダウ理論を使いこなすための必須チャートパターン</p>
+                        <div class="tags">
+                            <span class="tag">ダブルトップ・ボトム</span>
+                            <span class="tag">ヘッドアンドショルダーズ</span>
+                            <span class="tag">フラッグパターン</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=SFpfxV2QZfI" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('SFpfxV2QZfI')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="-xrIKuNHSTM">
+                    <img src="https://i.ytimg.com/vi/-xrIKuNHSTM/hqdefault.jpg" alt="フィボナッチと時間" class="video-thumbnail" onclick="openVideo('-xrIKuNHSTM')">
+                    <div class="video-content">
+                        <h3 class="video-title">⏰ フィボナッチと時間と押し目買いの秘密</h3>
+                        <div class="video-meta">
+                            <span>⏱ 14分</span>
+                            <span>👁 66,074回視聴</span>
+                        </div>
+                        <p class="video-description">有料級！フィボナッチと時間軸を組み合わせた高精度エントリー手法</p>
+                        <div class="tags">
+                            <span class="tag">時間軸との組み合わせ</span>
+                            <span class="tag">押し目のタイミング</span>
+                            <span class="tag">エントリー根拠</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=-xrIKuNHSTM" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('-xrIKuNHSTM')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="fhs3O8GRMsw">
+                    <img src="https://i.ytimg.com/vi/fhs3O8GRMsw/hqdefault.jpg" alt="3波狙い" class="video-thumbnail" onclick="openVideo('fhs3O8GRMsw')">
+                    <div class="video-content">
+                        <h3 class="video-title">🎯 ダウ×フィボナッチ3波狙いトレード</h3>
+                        <div class="video-meta">
+                            <span>⏱ 16分</span>
+                            <span>👁 136,716回視聴</span>
+                        </div>
+                        <p class="video-description">3波を狙う最も勝率の高いエントリー手法を公開</p>
+                        <div class="tags">
+                            <span class="tag">エリオット波動の基礎</span>
+                            <span class="tag">3波の特徴</span>
+                            <span class="tag">ダウ×フィボ合流点</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=fhs3O8GRMsw" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('fhs3O8GRMsw')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="chapter">
+            <div class="chapter-header">
+                <h2 class="chapter-title">第3章: 実践・手法</h2>
+                <span class="level-badge">Level 3 ⭐⭐⭐</span>
+            </div>
+            <div class="video-grid">
+                <div class="video-card" data-video-id="ZCnOhnMnbDw">
+                    <img src="https://i.ytimg.com/vi/ZCnOhnMnbDw/hqdefault.jpg" alt="シナリオ作成" class="video-thumbnail" onclick="openVideo('ZCnOhnMnbDw')">
+                    <div class="video-content">
+                        <h3 class="video-title">📝 トレードシナリオの作り方</h3>
+                        <div class="video-meta">
+                            <span>⏱ 19分</span>
+                            <span>👁 63,669回視聴</span>
+                        </div>
+                        <p class="video-description">フィボナッチとダウ理論だけを使ったシナリオ作成法</p>
+                        <div class="tags">
+                            <span class="tag">シナリオ立案の手順</span>
+                            <span class="tag">相場環境の読み方</span>
+                            <span class="tag">複数時間足の使い方</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=ZCnOhnMnbDw" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('ZCnOhnMnbDw')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="_EgvYPrDCco">
+                    <img src="https://i.ytimg.com/vi/_EgvYPrDCco/hqdefault.jpg" alt="エントリーポイント" class="video-thumbnail" onclick="openVideo('_EgvYPrDCco')">
+                    <div class="video-content">
+                        <h3 class="video-title">🚀 エントリーポイント8パターン完全解説</h3>
+                        <div class="video-meta">
+                            <span>⏱ 64分</span>
+                            <span>👁 68,185回視聴</span>
+                        </div>
+                        <p class="video-description">FX初心者必須！基本エントリーポイント8パターンを60分で完全網羅</p>
+                        <div class="tags">
+                            <span class="tag">押し目買い4パターン</span>
+                            <span class="tag">戻り売り4パターン</span>
+                            <span class="tag">リスク管理</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=_EgvYPrDCco" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('_EgvYPrDCco')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="iXB_2wHgU3g">
+                    <img src="https://i.ytimg.com/vi/iXB_2wHgU3g/hqdefault.jpg" alt="環境認識" class="video-thumbnail" onclick="openVideo('iXB_2wHgU3g')">
+                    <div class="video-content">
+                        <h3 class="video-title">🔍 トレンドフォロー環境認識の2つのポイント</h3>
+                        <div class="video-meta">
+                            <span>⏱ 27分</span>
+                            <span>👁 90,460回視聴</span>
+                        </div>
+                        <p class="video-description">負け続ける人が見落とす環境認識の本質</p>
+                        <div class="tags">
+                            <span class="tag">環境認識の2ステップ</span>
+                            <span class="tag">トレンドの強弱判断</span>
+                            <span class="tag">上位足・下位足の見方</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=iXB_2wHgU3g" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('iXB_2wHgU3g')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="video-card" data-video-id="IUFRrG4glFI">
+                    <img src="https://i.ytimg.com/vi/IUFRrG4glFI/hqdefault.jpg" alt="スイングトレード" class="video-thumbnail" onclick="openVideo('IUFRrG4glFI')">
+                    <div class="video-content">
+                        <h3 class="video-title">👑 ベテランのスイングトレード手法</h3>
+                        <div class="video-meta">
+                            <span>⏱ 27分</span>
+                            <span>👁 77,556回視聴</span>
+                        </div>
+                        <p class="video-description">トレード歴20年のベテランが教えるスイングトレードの極意</p>
+                        <div class="tags">
+                            <span class="tag">スイングの時間軸選び</span>
+                            <span class="tag">リスクリワード最大化</span>
+                            <span class="tag">利食い・損切り判断</span>
+                        </div>
+                        <div class="video-actions">
+                            <a href="https://www.youtube.com/watch?v=IUFRrG4glFI" target="_blank" class="btn btn-primary">▶ 動画を見る</a>
+                            <button class="btn btn-secondary watch-btn" onclick="toggleWatched('IUFRrG4glFI')">✓ 視聴済みにする</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'fxmaster_watched_videos';
+        
+        function getWatchedVideos() {
+            const stored = localStorage.getItem(STORAGE_KEY);
+            return stored ? JSON.parse(stored) : [];
+        }
+        
+        function saveWatchedVideos(videos) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(videos));
+        }
+        
+        function toggleWatched(videoId) {
+            let watched = getWatchedVideos();
+            const index = watched.indexOf(videoId);
+            
+            if (index > -1) {
+                watched.splice(index, 1);
+            } else {
+                watched.push(videoId);
+            }
+            
+            saveWatchedVideos(watched);
+            updateUI();
+        }
+        
+        function updateUI() {
+            const watched = getWatchedVideos();
+            const totalVideos = 12;
+            const watchedCount = watched.length;
+            const percentage = (watchedCount / totalVideos) * 100;
+            
+            document.getElementById('watchedCount').textContent = watchedCount;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            
+            document.querySelectorAll('.video-card').forEach(card => {
+                const videoId = card.getAttribute('data-video-id');
+                const btn = card.querySelector('.watch-btn');
+                
+                if (watched.includes(videoId)) {
+                    card.classList.add('watched');
+                    btn.classList.add('watched');
+                    btn.textContent = '✓ 視聴済み';
+                } else {
+                    card.classList.remove('watched');
+                    btn.classList.remove('watched');
+                    btn.textContent = '✓ 視聴済みにする';
+                }
+            });
+        }
+        
+        function openVideo(videoId) {
+            window.open('https://www.youtube.com/watch?v=' + videoId, '_blank');
+        }
+        
+        document.addEventListener('DOMContentLoaded', updateUI);
+    </script>
+</body>
+</html>

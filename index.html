@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 ホーム - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+            --color-blue: #00BFFF;
+            --glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--color-gold), var(--color-silver));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            color: var(--color-gold);
+        }
+        
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        nav a {
+            color: var(--color-silver);
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s;
+        }
+        
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        /* パーティクル背景 */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .hero {
+            position: relative;
+            min-height: 600px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            overflow: hidden;
+        }
+        
+        .hero-banner {
+            width: 100%;
+            max-width: 900px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 16px;
+            margin-bottom: 30px;
+            border: 3px solid var(--color-gold);
+            box-shadow: var(--glow-gold);
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: var(--color-silver);
+            margin-bottom: 30px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero-catchcopy {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 40px;
+            min-height: 80px;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 1s;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .cta-button {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 18px 40px;
+            border-radius: 30px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: var(--glow-gold);
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 40px rgba(255, 215, 0, 0.6);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 900;
+            text-align: center;
+            color: var(--color-gold);
+            margin-bottom: 50px;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        /* 学習ロードマップ */
+        .roadmap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 80px;
+            padding: 40px;
+            background: var(--bg-card);
+            border-radius: 16px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .roadmap-step {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            padding: 20px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 2px solid #2a2a2a;
+            min-width: 140px;
+            transition: all 0.3s;
+        }
+        
+        .roadmap-step:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+        }
+        
+        .roadmap-step.completed {
+            border-color: var(--color-gold);
+            background: rgba(255, 215, 0, 0.1);
+        }
+        
+        .roadmap-number {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        .roadmap-icon {
+            font-size: 2rem;
+        }
+        
+        .roadmap-label {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--color-silver);
+            text-align: center;
+        }
+        
+        .roadmap-arrow {
+            font-size: 2rem;
+            color: var(--color-gold);
+        }
+        
+        /* 進捗ダッシュボード */
+        .dashboard {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .dashboard-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .dashboard-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-gold);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+        }
+        
+        .dashboard-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .dashboard-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 10px;
+        }
+        
+        .dashboard-progress {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 12px;
+            background: var(--bg-secondary);
+            border-radius: 6px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold), #FFA500);
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            font-size: 0.9rem;
+            color: var(--color-silver);
+            text-align: right;
+        }
+        
+        .total-progress {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+            padding: 30px;
+            border-radius: 16px;
+            border: 3px solid var(--color-gold);
+            text-align: center;
+            margin-bottom: 80px;
+        }
+        
+        .total-progress-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .total-progress-bar {
+            width: 100%;
+            max-width: 800px;
+            height: 30px;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            overflow: hidden;
+            margin: 0 auto 15px;
+        }
+        
+        .total-progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--color-gold), #FFA500, var(--color-green));
+            transition: width 0.5s ease;
+            box-shadow: var(--glow-gold);
+        }
+        
+        .total-progress-percent {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        /* ナビゲーションカード */
+        .nav-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .nav-card {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .nav-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--color-gold);
+            box-shadow: var(--glow-gold);
+        }
+        
+        .nav-card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .nav-card-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 10px;
+        }
+        
+        .nav-card-description {
+            font-size: 1rem;
+            color: var(--color-silver);
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        .nav-card-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+        
+        /* FX豆知識 */
+        .tip-of-day {
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-secondary));
+            border-radius: 16px;
+            padding: 40px;
+            border: 2px solid var(--color-gold);
+            margin-bottom: 80px;
+            text-align: center;
+        }
+        
+        .tip-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+        }
+        
+        .tip-content {
+            font-size: 1.2rem;
+            color: var(--color-silver);
+            line-height: 1.8;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; letter-spacing: 1px; }
+            .hero-catchcopy { font-size: 1.2rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+            .roadmap { flex-direction: column; }
+            .roadmap-arrow { transform: rotate(90deg); }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html" class="active">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <canvas id="particleCanvas"></canvas>
+        <img src="https://www.genspark.ai/api/files/s/YaIMrfhG" alt="FX MASTER PRO" class="hero-banner">
+        <h1>FX MASTER PRO</h1>
+        <p class="hero-subtitle">プロトレーダーへの最短ルート</p>
+        <p class="hero-catchcopy" id="catchcopy">📊 これを見れば全部わかる！チャート読解の極意</p>
+        <a href="reading.html" class="cta-button">今すぐ学習を始める 🚀</a>
+    </div>
+
+    <div class="container">
+        <!-- 学習ロードマップ -->
+        <h2 class="section-title">🗺️ 学習ロードマップ</h2>
+        <div class="roadmap" id="roadmap">
+            <div class="roadmap-step" data-step="glossary">
+                <div class="roadmap-number">STEP 1</div>
+                <div class="roadmap-icon">📚</div>
+                <div class="roadmap-label">用語集</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="reading">
+                <div class="roadmap-number">STEP 2</div>
+                <div class="roadmap-icon">📖</div>
+                <div class="roadmap-label">読解編</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="mt4-guide">
+                <div class="roadmap-number">STEP 3</div>
+                <div class="roadmap-icon">🖥️</div>
+                <div class="roadmap-label">MT4/5</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="mt4-tools">
+                <div class="roadmap-number">STEP 4</div>
+                <div class="roadmap-icon">🔧</div>
+                <div class="roadmap-label">ツール</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="quiz">
+                <div class="roadmap-number">STEP 5</div>
+                <div class="roadmap-icon">✏️</div>
+                <div class="roadmap-label">実践</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="videos">
+                <div class="roadmap-number">STEP 6</div>
+                <div class="roadmap-icon">🎥</div>
+                <div class="roadmap-label">動画</div>
+            </div>
+            <div class="roadmap-arrow">→</div>
+            <div class="roadmap-step" data-step="cheatsheet">
+                <div class="roadmap-number">STEP 7</div>
+                <div class="roadmap-icon">📋</div>
+                <div class="roadmap-label">早見表</div>
+            </div>
+        </div>
+
+        <!-- 総合進捗 -->
+        <div class="total-progress">
+            <h3 class="total-progress-title">📊 あなたの総合学習進捗</h3>
+            <div class="total-progress-bar">
+                <div class="total-progress-fill" id="totalProgressFill" style="width: 0%;"></div>
+            </div>
+            <div class="total-progress-percent" id="totalProgressPercent">0%</div>
+        </div>
+
+        <!-- 進捗ダッシュボード -->
+        <h2 class="section-title">📈 学習進捗ダッシュボード</h2>
+        <div class="dashboard">
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📚</div>
+                <div class="dashboard-title">用語集</div>
+                <div class="dashboard-progress" id="glossaryProgress">0/60語</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="glossaryFill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="glossaryPercent">0%</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="dashboard-icon">📖</div>
+                <div class="dashboard-title">読解編</div>
+                <div class="dashboard-progress" id="readingProgress">0/15問</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="readingFill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="readingPercent">0%</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="dashboard-icon">✏️</div>
+                <div class="dashboard-title">クイズ</div>
+                <div class="dashboard-progress" id="quizProgress">0/21問</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="quizFill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="quizPercent">0%</div>
+            </div>
+            
+            <div class="dashboard-card">
+                <div class="dashboard-icon">🎥</div>
+                <div class="dashboard-title">動画教材</div>
+                <div class="dashboard-progress" id="videosProgress">0/12本</div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="videosFill" style="width: 0%;"></div>
+                </div>
+                <div class="progress-text" id="videosPercent">0%</div>
+            </div>
+        </div>
+
+        <!-- ナビゲーションカード -->
+        <h2 class="section-title">🎯 学習コンテンツ</h2>
+        <div class="nav-cards">
+            <a href="reading.html" class="nav-card">
+                <span class="nav-card-badge">Level 1</span>
+                <div class="nav-card-icon">📖</div>
+                <h3 class="nav-card-title">読解編 - Duolingo風チュートリアル</h3>
+                <p class="nav-card-description">15問の実践的なチャート読解問題。キャラクター「FXサブロウ先生」と一緒に学びましょう。ランク評価システムでモチベーションアップ！</p>
+            </a>
+            
+            <a href="glossary.html" class="nav-card">
+                <span class="nav-card-badge">Level 1</span>
+                <div class="nav-card-icon">📚</div>
+                <h3 class="nav-card-title">用語集 - FX重要用語60語</h3>
+                <p class="nav-card-description">基本・注文・チャート・インジケーター・経済指標など、FXに必須の60語を完全網羅。検索機能付きで学習済みチェックも可能！</p>
+            </a>
+            
+            <a href="mt4-guide.html" class="nav-card">
+                <span class="nav-card-badge">Level 2</span>
+                <div class="nav-card-icon">🖥️</div>
+                <h3 class="nav-card-title">MT4/MT5完全ガイド</h3>
+                <p class="nav-card-description">画面レイアウト図、ナビゲーター・ターミナルの表示方法、注文の出し方など、MT4/5の使い方を徹底解説！</p>
+            </a>
+            
+            <a href="mt4-tools.html" class="nav-card">
+                <span class="nav-card-badge">Level 2</span>
+                <div class="nav-card-icon">🔧</div>
+                <h3 class="nav-card-title">ツール解説 - インジケーター・描画ツール</h3>
+                <p class="nav-card-description">MA、RSI、MACD、ボリンジャーバンドの設定値詳細。水平線・トレンドライン・フィボナッチの引き方も完全マスター！</p>
+            </a>
+            
+            <a href="quiz.html" class="nav-card">
+                <span class="nav-card-badge">Level 3</span>
+                <div class="nav-card-icon">✏️</div>
+                <h3 class="nav-card-title">実践問題集 - 21問</h3>
+                <p class="nav-card-description">4択問題10問＋Canvas描画問題11問。トレンドライン描画、サポレジ判定、チャートパターン認識など実践力を鍛えよう！</p>
+            </a>
+            
+            <a href="videos.html" class="nav-card">
+                <span class="nav-card-badge">Level 3</span>
+                <div class="nav-card-icon">🎥</div>
+                <h3 class="nav-card-title">動画教材 - SABAI SABAI FX 厳選12本</h3>
+                <p class="nav-card-description">チャンネル登録者10万人超の人気YouTuberの厳選動画。ローソク足、ダウ理論、フィボナッチ、実践手法まで完全網羅！</p>
+            </a>
+            
+            <a href="news.html" class="nav-card">
+                <span class="nav-card-badge">最新</span>
+                <div class="nav-card-icon">📰</div>
+                <h3 class="nav-card-title">為替ニュース - 2026年2月版</h3>
+                <p class="nav-card-description">ドル円動向、日銀・FRBの政策見通し、経済指標カレンダーなど、最新の為替情報をFX学習ポイント付きで解説！</p>
+            </a>
+            
+            <a href="cheatsheet.html" class="nav-card">
+                <span class="nav-card-badge">便利</span>
+                <div class="nav-card-icon">📋</div>
+                <h3 class="nav-card-title">チートシート早見表</h3>
+                <p class="nav-card-description">ローソク足10種、インジケーター一覧、ダウ理論図解、チャートパターン、経済指標、MT4ショートカットなど。PDF保存可能！</p>
+            </a>
+        </div>
+
+        <!-- 本日のFX豆知識 -->
+        <h2 class="section-title">💡 本日のFX豆知識</h2>
+        <div class="tip-of-day">
+            <h3 class="tip-title" id="tipTitle">豆知識</h3>
+            <p class="tip-content" id="tipContent">読み込み中...</p>
+        </div>
+    </div>
+
+    <script>
+        // パーティクルアニメーション
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = 600;
+        
+        const particles = [];
+        const particleCount = 80;
+        
+        class Particle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 3 + 1;
+                this.speedY = -Math.random() * 1 - 0.5;
+                this.color = Math.random() > 0.5 ? '#FFD700' : '#c0c0c0';
+                this.opacity = Math.random() * 0.5 + 0.3;
+            }
+            
+            update() {
+                this.y += this.speedY;
+                if (this.y < 0) {
+                    this.y = canvas.height;
+                    this.x = Math.random() * canvas.width;
+                }
+            }
+            
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.globalAlpha = this.opacity;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+        }
+        
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+        
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            requestAnimationFrame(animateParticles);
+        }
+        
+        animateParticles();
+        
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+        });
+        
+        // キャッチコピー切り替え
+        const catchcopies = [
+            '📊 これを見れば全部わかる！チャート読解の極意',
+            '⚡ ここが分かれば勝てる！MT4完全マスター',
+            '🏆 継続すればプロになれる！実践で腕を磨け'
+        ];
+        let catchcopyIndex = 0;
+        
+        setInterval(() => {
+            catchcopyIndex = (catchcopyIndex + 1) % catchcopies.length;
+            const element = document.getElementById('catchcopy');
+            element.style.animation = 'none';
+            setTimeout(() => {
+                element.textContent = catchcopies[catchcopyIndex];
+                element.style.animation = 'fadeIn 1s';
+            }, 50);
+        }, 3000);
+        
+        // 進捗データ読み込み
+        function loadProgress() {
+            // 用語集
+            const glossaryData = localStorage.getItem('fxmaster_glossary_learned');
+            const glossaryCount = glossaryData ? JSON.parse(glossaryData).length : 0;
+            const glossaryPercent = Math.round((glossaryCount / 60) * 100);
+            document.getElementById('glossaryProgress').textContent = `${glossaryCount}/60語`;
+            document.getElementById('glossaryFill').style.width = glossaryPercent + '%';
+            document.getElementById('glossaryPercent').textContent = glossaryPercent + '%';
+            
+            // 読解編
+            const readingScore = localStorage.getItem('fxmaster_reading_score') || 0;
+            const readingPercent = Math.round((readingScore / 150) * 100);
+            const readingQuestions = Math.round((readingScore / 150) * 15);
+            document.getElementById('readingProgress').textContent = `${readingQuestions}/15問`;
+            document.getElementById('readingFill').style.width = readingPercent + '%';
+            document.getElementById('readingPercent').textContent = readingPercent + '%';
+            
+            // クイズ
+            const quizScore = localStorage.getItem('fxmaster_quiz_score') || 0;
+            const quizPercent = Math.round((quizScore / 21) * 100);
+            document.getElementById('quizProgress').textContent = `${quizScore}/21問`;
+            document.getElementById('quizFill').style.width = quizPercent + '%';
+            document.getElementById('quizPercent').textContent = quizPercent + '%';
+            
+            // 動画
+            const videosData = localStorage.getItem('fxmaster_watched_videos');
+            const videosCount = videosData ? JSON.parse(videosData).length : 0;
+            const videosPercent = Math.round((videosCount / 12) * 100);
+            document.getElementById('videosProgress').textContent = `${videosCount}/12本`;
+            document.getElementById('videosFill').style.width = videosPercent + '%';
+            document.getElementById('videosPercent').textContent = videosPercent + '%';
+            
+            // 総合進捗
+            const totalPercent = Math.round((glossaryPercent + readingPercent + quizPercent + videosPercent) / 4);
+            document.getElementById('totalProgressFill').style.width = totalPercent + '%';
+            document.getElementById('totalProgressPercent').textContent = totalPercent + '%';
+            
+            // ロードマップの完了状態
+            if (glossaryPercent >= 50) document.querySelector('[data-step="glossary"]').classList.add('completed');
+            if (readingPercent >= 50) document.querySelector('[data-step="reading"]').classList.add('completed');
+            if (quizPercent >= 50) document.querySelector('[data-step="quiz"]').classList.add('completed');
+            if (videosPercent >= 50) document.querySelector('[data-step="videos"]').classList.add('completed');
+        }
+        
+        // 本日のFX豆知識
+        const tips = [
+            { title: '月曜の豆知識', content: 'ゴールデンクロス（GC）は短期移動平均線が長期移動平均線を下から上に突き抜けること。上昇トレンドのシグナルとして有名ですが、騙し（ダマシ）もあるので他の指標と併用しましょう。' },
+            { title: '火曜の豆知識', content: 'ドル円は「リスクオン」時に上昇し、「リスクオフ」時に下落する傾向があります。株高＝円安、株安＝円高と覚えておくと相場の流れが読みやすくなります。' },
+            { title: '水曜の豆知識', content: 'フィボナッチリトレースメントで最も重要なのは61.8%（黄金比）と38.2%。この2つの水準で反発することが非常に多いため、押し目買い・戻り売りのポイントとして活用しましょう。' },
+            { title: '木曜の豆知識', content: 'ダウ理論の「トレンド転換」は、上昇トレンドなら「直近の安値（HL）を下回った時」、下降トレンドなら「直近の高値（LH）を上回った時」に疑われます。' },
+            { title: '金曜の豆知識', content: '米雇用統計（NFP）は毎月第1金曜日に発表される最重要経済指標。発表前後は相場が大きく動くため、初心者はポジションを持たないことが鉄則です。' },
+            { title: '土曜の豆知識', content: 'RSIが70以上なら「買われすぎ」、30以下なら「売られすぎ」。ただしトレンド相場では70以上・30以下が長期間続くこともあるため、ダイバージェンスにも注目しましょう。' },
+            { title: '日曜の豆知識', content: 'レバレッジ25倍で10万円の証拠金なら、250万円分の取引が可能。しかし損失も25倍になるため、証拠金維持率を常に意識し、適切なロット数で取引しましょう。' }
+        ];
+        
+        const today = new Date().getDay();
+        document.getElementById('tipTitle').textContent = tips[today].title;
+        document.getElementById('tipContent').textContent = tips[today].content;
+        
+        // 初期化
+        document.addEventListener('DOMContentLoaded', loadProgress);
+    </script>
+</body>
+</html>

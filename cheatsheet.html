@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📋 チートシート早見表 - FX MASTER PRO</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0a0a;
+            --bg-secondary: #111111;
+            --bg-card: #1a1a1a;
+            --color-silver: #c0c0c0;
+            --color-gold: #FFD700;
+            --color-green: #00FF88;
+            --color-red: #FF4444;
+            --color-blue: #00BFFF;
+            --glow-gold: 0 0 20px rgba(255, 215, 0, 0.4);
+        }
+        
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: var(--bg-primary);
+            color: var(--color-silver);
+            font-family: 'Noto Sans JP', sans-serif;
+            line-height: 1.6;
+        }
+        
+        nav {
+            background: var(--bg-secondary);
+            border-bottom: 2px solid var(--color-gold);
+            padding: 15px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .nav-brand { display: flex; align-items: center; gap: 10px; }
+        .nav-brand span:first-child { font-size: 1.5rem; }
+        .nav-title {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--color-gold);
+        }
+        
+        nav ul { list-style: none; display: flex; gap: 15px; flex-wrap: wrap; }
+        nav a { color: var(--color-silver); text-decoration: none; font-size: 0.85rem; transition: color 0.3s; }
+        nav a:hover { color: var(--color-gold); }
+        nav a.active { color: var(--color-gold); font-weight: 700; }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .hero {
+            text-align: center;
+            padding: 60px 20px 40px;
+            background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+            border-radius: 16px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,215,0,0.05) 0%, transparent 70%);
+            animation: rotate 20s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-gold);
+            margin-bottom: 15px;
+            position: relative;
+            text-shadow: 0 0 20px rgba(255, 215, 0, 0.3);
+        }
+        
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-silver);
+            margin-bottom: 30px;
+            position: relative;
+        }
+        
+        .btn-print {
+            background: linear-gradient(135deg, var(--color-gold), #FFA500);
+            color: var(--bg-primary);
+            padding: 12px 30px;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+        }
+        
+        .btn-print:hover {
+            box-shadow: var(--glow-gold);
+            transform: translateY(-2px);
+        }
+        
+        .section {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 40px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .candle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .candle-item {
+            text-align: center;
+            padding: 15px;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .candle-canvas {
+            width: 100%;
+            height: 120px;
+            margin-bottom: 10px;
+        }
+        
+        .candle-name {
+            font-weight: 700;
+            color: var(--color-gold);
+            margin-bottom: 5px;
+        }
+        
+        .candle-meaning {
+            font-size: 0.85rem;
+            color: var(--color-silver);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        
+        th {
+            background: linear-gradient(135deg, #2a2a2a, var(--bg-secondary));
+            color: var(--color-gold);
+            padding: 12px;
+            text-align: left;
+            font-weight: 700;
+            border: 1px solid #3a3a3a;
+        }
+        
+        td {
+            padding: 12px;
+            border: 1px solid #2a2a2a;
+            color: var(--color-silver);
+        }
+        
+        tr:hover {
+            background: rgba(255, 215, 0, 0.05);
+        }
+        
+        .dow-canvas {
+            width: 100%;
+            max-width: 600px;
+            height: 200px;
+            margin: 20px auto;
+            display: block;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            border: 2px solid #2a2a2a;
+        }
+        
+        .dow-text {
+            text-align: center;
+            margin: 15px 0;
+            font-size: 1.1rem;
+        }
+        
+        .dow-up {
+            color: var(--color-green);
+        }
+        
+        .dow-down {
+            color: var(--color-red);
+        }
+        
+        .pattern-img {
+            width: 100%;
+            max-width: 800px;
+            margin: 20px auto;
+            display: block;
+            border-radius: 12px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .checklist {
+            margin-top: 20px;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px;
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            margin-bottom: 10px;
+            border: 2px solid #2a2a2a;
+            transition: all 0.3s;
+        }
+        
+        .checklist-item.checked {
+            border-color: var(--color-green);
+            background: rgba(0, 255, 136, 0.05);
+        }
+        
+        .checklist-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: var(--color-green);
+        }
+        
+        .checklist-item label {
+            cursor: pointer;
+            flex: 1;
+            color: var(--color-silver);
+        }
+        
+        .checklist-counter {
+            background: var(--bg-card);
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 20px;
+            border: 2px solid var(--color-gold);
+        }
+        
+        .checklist-counter-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        
+        .fibo-highlight {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 165, 0, 0.2));
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-weight: 700;
+            color: var(--color-gold);
+        }
+        
+        .star-rating {
+            color: var(--color-gold);
+        }
+        
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+            
+            nav {
+                display: none;
+            }
+            
+            .btn-print {
+                display: none;
+            }
+            
+            .section {
+                page-break-inside: avoid;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.8rem; }
+            nav ul { font-size: 0.75rem; gap: 8px; }
+            table { font-size: 0.8rem; }
+            th, td { padding: 8px; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">
+            <span>📈</span>
+            <span class="nav-title">FX MASTER PRO</span>
+        </div>
+        <ul>
+            <li><a href="index.html">🏠 ホーム</a></li>
+            <li><a href="reading.html">📖 読解編</a></li>
+            <li><a href="glossary.html">📚 用語集</a></li>
+            <li><a href="mt4-guide.html">🖥️ MT4/5</a></li>
+            <li><a href="mt4-tools.html">🔧 ツール</a></li>
+            <li><a href="quiz.html">✏️ クイズ</a></li>
+            <li><a href="videos.html">🎥 動画</a></li>
+            <li><a href="news.html">📰 ニュース</a></li>
+            <li><a href="cheatsheet.html" class="active">📋 早見表</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <div class="hero">
+            <h1>📋 チートシート早見表</h1>
+            <p class="hero-description">見るだけでFXの要点がわかる！プロが使う知識の早見表</p>
+            <button class="btn-print" onclick="window.print()">📥 PDFとして保存</button>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📊 ローソク足クイックリファレンス</h2>
+            <div class="candle-grid" id="candleGrid"></div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📈 インジケーター一覧表</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>インジケーター</th>
+                        <th>種別</th>
+                        <th>使用場面</th>
+                        <th>シグナル</th>
+                        <th>MT4設定</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>移動平均線(MA)</strong></td>
+                        <td>トレンド</td>
+                        <td>全場面</td>
+                        <td>GC買い/DC売り</td>
+                        <td>期間20/75/200</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ボリンジャーバンド</strong></td>
+                        <td>トレンド+ボラ</td>
+                        <td>レンジ/トレンド</td>
+                        <td>±2σタッチ</td>
+                        <td>期間20,偏差2</td>
+                    </tr>
+                    <tr>
+                        <td><strong>RSI</strong></td>
+                        <td>オシレーター</td>
+                        <td>レンジ相場</td>
+                        <td>70以上売り/30以下買い</td>
+                        <td>期間14</td>
+                    </tr>
+                    <tr>
+                        <td><strong>MACD</strong></td>
+                        <td>トレンド+勢い</td>
+                        <td>全場面</td>
+                        <td>GC買い/DC売り</td>
+                        <td>12/26/9</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ストキャスティクス</strong></td>
+                        <td>オシレーター</td>
+                        <td>レンジ相場</td>
+                        <td>80以上売り/20以下買い</td>
+                        <td>5/3/3</td>
+                    </tr>
+                    <tr>
+                        <td><strong>フィボナッチ</strong></td>
+                        <td>押し目</td>
+                        <td>トレンド時</td>
+                        <td>38.2%/61.8%反発</td>
+                        <td>安値→高値</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ATR</strong></td>
+                        <td>ボラティリティ</td>
+                        <td>SL設定</td>
+                        <td>ATR×1.5でSL</td>
+                        <td>期間14</td>
+                    </tr>
+                    <tr>
+                        <td><strong>一目均衡表</strong></td>
+                        <td>トレンド</td>
+                        <td>日足</td>
+                        <td>雲抜け/三役好転</td>
+                        <td>デフォルト</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📊 ダウ理論早見表</h2>
+            <canvas id="dowUpCanvas" class="dow-canvas"></canvas>
+            <p class="dow-text dow-up">✅ 上昇トレンド: HH（高値切上）+ HL（安値切上）= BUY目線</p>
+            
+            <canvas id="dowDownCanvas" class="dow-canvas"></canvas>
+            <p class="dow-text dow-down">❌ 下降トレンド: LH（高値切下）+ LL（安値切下）= SELL目線</p>
+            
+            <p class="dow-text" style="color: var(--color-gold);">⚠️ トレンド転換: HLがLL化したとき（買い→売り転換疑い）</p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📐 チャートパターン早見表</h2>
+            <img src="https://www.genspark.ai/api/files/s/7e3FjHOU" alt="チャートパターン" class="pattern-img">
+            <table>
+                <thead>
+                    <tr>
+                        <th>パターン</th>
+                        <th>方向</th>
+                        <th>条件</th>
+                        <th>エントリー</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ダブルトップ</strong></td>
+                        <td>🔴 下落</td>
+                        <td>天井で二山</td>
+                        <td>ネックライン割れ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ダブルボトム</strong></td>
+                        <td>🟢 上昇</td>
+                        <td>底で二谷</td>
+                        <td>ネックライン抜け</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ヘッドアンドショルダーズ</strong></td>
+                        <td>🔴 下落</td>
+                        <td>三山（中央が高い）</td>
+                        <td>ネックライン割れ</td>
+                    </tr>
+                    <tr>
+                        <td><strong>逆ヘッドアンドショルダーズ</strong></td>
+                        <td>🟢 上昇</td>
+                        <td>三谷（中央が低い）</td>
+                        <td>ネックライン抜け</td>
+                    </tr>
+                    <tr>
+                        <td><strong>上昇三角形</strong></td>
+                        <td>🟢 上昇</td>
+                        <td>水平レジスタンス+切上げサポート</td>
+                        <td>上方ブレイク</td>
+                    </tr>
+                    <tr>
+                        <td><strong>下降三角形</strong></td>
+                        <td>🔴 下落</td>
+                        <td>水平サポート+切下げレジスタンス</td>
+                        <td>下方ブレイク</td>
+                    </tr>
+                    <tr>
+                        <td><strong>フラッグ（強気）</strong></td>
+                        <td>🟢 上昇</td>
+                        <td>トレンド中の緩やかな押し目</td>
+                        <td>ブレイクアウト</td>
+                    </tr>
+                    <tr>
+                        <td><strong>カップアンドハンドル</strong></td>
+                        <td>🟢 上昇</td>
+                        <td>カップ形+小さな押し目</td>
+                        <td>ハンドル上抜け</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📰 経済指標重要度一覧</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>指標</th>
+                        <th>発表頻度</th>
+                        <th>重要度</th>
+                        <th>通貨への影響</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>米雇用統計(NFP)</strong></td>
+                        <td>毎月第1金曜</td>
+                        <td><span class="star-rating">★★★★★</span></td>
+                        <td>USD直撃</td>
+                    </tr>
+                    <tr>
+                        <td><strong>CPI（消費者物価指数）</strong></td>
+                        <td>毎月</td>
+                        <td><span class="star-rating">★★★★☆</span></td>
+                        <td>USD/全般</td>
+                    </tr>
+                    <tr>
+                        <td><strong>FOMC政策金利</strong></td>
+                        <td>年8回</td>
+                        <td><span class="star-rating">★★★★★</span></td>
+                        <td>USD直撃</td>
+                    </tr>
+                    <tr>
+                        <td><strong>GDP成長率</strong></td>
+                        <td>四半期</td>
+                        <td><span class="star-rating">★★★☆☆</span></td>
+                        <td>全般</td>
+                    </tr>
+                    <tr>
+                        <td><strong>日銀金融政策決定会合</strong></td>
+                        <td>年8回</td>
+                        <td><span class="star-rating">★★★★★</span></td>
+                        <td>JPY直撃</td>
+                    </tr>
+                    <tr>
+                        <td><strong>英中銀政策金利(BOE)</strong></td>
+                        <td>年8回</td>
+                        <td><span class="star-rating">★★★★☆</span></td>
+                        <td>GBP直撃</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ISM製造業景況指数</strong></td>
+                        <td>毎月第1営業日</td>
+                        <td><span class="star-rating">★★★☆☆</span></td>
+                        <td>USD</td>
+                    </tr>
+                    <tr>
+                        <td><strong>小売売上高</strong></td>
+                        <td>毎月</td>
+                        <td><span class="star-rating">★★★☆☆</span></td>
+                        <td>USD/全般</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p style="margin-top: 15px; text-align: center; color: var(--color-silver);">
+                <span class="star-rating">★★★★★</span> = 相場が大きく動く | 
+                <span class="star-rating">★★★</span> = 要注意 | 
+                <span class="star-rating">★★</span> = 参考程度
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">✅ リスク管理チェックリスト</h2>
+            <div class="checklist-counter">
+                <div class="checklist-counter-text">達成数: <span id="checkCount">0</span> / 8</div>
+            </div>
+            <div class="checklist">
+                <div class="checklist-item">
+                    <input type="checkbox" id="check1" onchange="updateChecklist()">
+                    <label for="check1">証拠金維持率は100%以上を維持している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check2" onchange="updateChecklist()">
+                    <label for="check2">1トレードの損失は資金の2%以内に設定している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check3" onchange="updateChecklist()">
+                    <label for="check3">ストップロスは必ずエントリー前に決めている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check4" onchange="updateChecklist()">
+                    <label for="check4">リスクリワード比は最低1:2以上を確保している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check5" onchange="updateChecklist()">
+                    <label for="check5">経済指標発表前後は取引に注意している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check6" onchange="updateChecklist()">
+                    <label for="check6">トレード日誌を毎日つけている</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check7" onchange="updateChecklist()">
+                    <label for="check7">負けトレードの原因を必ず分析している</label>
+                </div>
+                <div class="checklist-item">
+                    <input type="checkbox" id="check8" onchange="updateChecklist()">
+                    <label for="check8">週次・月次でパフォーマンスレビューをしている</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">⌨️ MT4ショートカットキー一覧</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ショートカット</th>
+                        <th>機能</th>
+                        <th>使用頻度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Ctrl+N</strong></td>
+                        <td>ナビゲーター表示/非表示</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl+T</strong></td>
+                        <td>ターミナル表示/非表示</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl+M</strong></td>
+                        <td>マーケットウォッチ</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>F9</strong></td>
+                        <td>新規注文画面</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl+F6</strong></td>
+                        <td>次のチャート切替</td>
+                        <td><span class="star-rating">★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>F8</strong></td>
+                        <td>チャートプロパティ</td>
+                        <td><span class="star-rating">★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Delete</strong></td>
+                        <td>選択オブジェクト削除</td>
+                        <td><span class="star-rating">★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl+Z</strong></td>
+                        <td>直前の操作を取り消し</td>
+                        <td><span class="star-rating">★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>+ / -</strong></td>
+                        <td>チャート拡大/縮小</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ctrl+A</strong></td>
+                        <td>全オートオーダー</td>
+                        <td><span class="star-rating">★</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">📐 フィボナッチ比率・重要価格帯</h2>
+            <h3 style="color: var(--color-gold); margin-top: 20px; margin-bottom: 15px;">フィボナッチ比率（黄金比）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>比率</th>
+                        <th>意味</th>
+                        <th>重要度</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><span class="fibo-highlight">23.6%</span></td>
+                        <td>浅い押し目</td>
+                        <td><span class="star-rating">★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="fibo-highlight">38.2%</span></td>
+                        <td>よく使われる押し目</td>
+                        <td><span class="star-rating">★★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="fibo-highlight">50.0%</span></td>
+                        <td>半値押し</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="fibo-highlight">61.8%</span></td>
+                        <td>最重要押し目（黄金比）</td>
+                        <td><span class="star-rating">★★★★★</span></td>
+                    </tr>
+                    <tr>
+                        <td><span class="fibo-highlight">78.6%</span></td>
+                        <td>深い押し目</td>
+                        <td><span class="star-rating">★★★</span></td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <h3 style="color: var(--color-gold); margin-top: 30px; margin-bottom: 15px;">心理的節目（キリ番）</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>通貨ペア</th>
+                        <th>重要なキリ番</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>ドル円（USD/JPY）</strong></td>
+                        <td>150円, 155円, 160円</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ユーロドル（EUR/USD）</strong></td>
+                        <td>1.0000, 1.0500, 1.1000</td>
+                    </tr>
+                    <tr>
+                        <td><strong>ポンドドル（GBP/USD）</strong></td>
+                        <td>1.2000, 1.2500, 1.3000</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const candlePatterns = [
+            { name: '大陽線', meaning: '強い買い圧力', color: '#00FF88', bodyStart: 80, bodyEnd: 20, upperWick: 0, lowerWick: 0 },
+            { name: '大陰線', meaning: '強い売り圧力', color: '#FF4444', bodyStart: 20, bodyEnd: 80, upperWick: 0, lowerWick: 0 },
+            { name: '上ピンバー', meaning: '売りシグナル候補', color: '#FF4444', bodyStart: 60, bodyEnd: 50, upperWick: 10, lowerWick: 0 },
+            { name: '下ピンバー', meaning: '買いシグナル候補', color: '#00FF88', bodyStart: 50, bodyEnd: 60, upperWick: 0, lowerWick: 90 },
+            { name: 'ドージ', meaning: '迷い・転換サイン', color: '#FFD700', bodyStart: 50, bodyEnd: 50, upperWick: 15, lowerWick: 85 },
+            { name: '包み足(陽)', meaning: '反転上昇シグナル', color: '#00FF88', bodyStart: 75, bodyEnd: 15, upperWick: 5, lowerWick: 5 },
+            { name: '包み足(陰)', meaning: '反転下落シグナル', color: '#FF4444', bodyStart: 15, bodyEnd: 75, upperWick: 5, lowerWick: 5 },
+            { name: 'コマ足', meaning: '勢いの衰え', color: '#c0c0c0', bodyStart: 55, bodyEnd: 45, upperWick: 10, lowerWick: 90 },
+            { name: '明けの明星', meaning: '底値反転シグナル', color: '#00FF88', bodyStart: 70, bodyEnd: 40, upperWick: 5, lowerWick: 5 },
+            { name: '宵の明星', meaning: '天井反転シグナル', color: '#FF4444', bodyStart: 40, bodyEnd: 70, upperWick: 5, lowerWick: 5 }
+        ];
+        
+        function drawCandle(canvas, pattern) {
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            const centerX = width / 2;
+            
+            ctx.clearRect(0, 0, width, height);
+            ctx.fillStyle = '#111111';
+            ctx.fillRect(0, 0, width, height);
+            
+            if (pattern.upperWick > 0) {
+                ctx.strokeStyle = pattern.color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(centerX, pattern.upperWick);
+                ctx.lineTo(centerX, Math.min(pattern.bodyStart, pattern.bodyEnd));
+                ctx.stroke();
+            }
+            
+            if (pattern.lowerWick > 0) {
+                ctx.strokeStyle = pattern.color;
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(centerX, Math.max(pattern.bodyStart, pattern.bodyEnd));
+                ctx.lineTo(centerX, pattern.lowerWick);
+                ctx.stroke();
+            }
+            
+            ctx.fillStyle = pattern.color;
+            const bodyTop = Math.min(pattern.bodyStart, pattern.bodyEnd);
+            const bodyHeight = Math.abs(pattern.bodyEnd - pattern.bodyStart);
+            ctx.fillRect(centerX - 15, bodyTop, 30, bodyHeight);
+            
+            ctx.strokeStyle = pattern.color;
+            ctx.lineWidth = 2;
+            ctx.strokeRect(centerX - 15, bodyTop, 30, bodyHeight);
+        }
+        
+        function initializeCandles() {
+            const grid = document.getElementById('candleGrid');
+            
+            candlePatterns.forEach((pattern, index) => {
+                const item = document.createElement('div');
+                item.className = 'candle-item';
+                
+                const canvas = document.createElement('canvas');
+                canvas.className = 'candle-canvas';
+                canvas.width = 100;
+                canvas.height = 120;
+                
+                const name = document.createElement('div');
+                name.className = 'candle-name';
+                name.textContent = pattern.name;
+                
+                const meaning = document.createElement('div');
+                meaning.className = 'candle-meaning';
+                meaning.textContent = pattern.meaning;
+                
+                item.appendChild(canvas);
+                item.appendChild(name);
+                item.appendChild(meaning);
+                grid.appendChild(item);
+                
+                drawCandle(canvas, pattern);
+            });
+        }
+        
+        function drawDowTrend(canvasId, isUptrend) {
+            const canvas = document.getElementById(canvasId);
+            const ctx = canvas.getContext('2d');
+            const width = canvas.width;
+            const height = canvas.height;
+            
+            ctx.clearRect(0, 0, width, height);
+            
+            const points = isUptrend ? [
+                { x: 50, y: 150 },
+                { x: 150, y: 120 },
+                { x: 100, y: 140 },
+                { x: 200, y: 90 },
+                { x: 160, y: 110 },
+                { x: 250, y: 60 }
+            ] : [
+                { x: 50, y: 50 },
+                { x: 150, y: 80 },
+                { x: 100, y: 60 },
+                { x: 200, y: 110 },
+                { x: 160, y: 90 },
+                { x: 250, y: 140 }
+            ];
+            
+            ctx.strokeStyle = isUptrend ? '#00FF88' : '#FF4444';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(points[0].x, points[0].y);
+            for (let i = 1; i < points.length; i++) {
+                ctx.lineTo(points[i].x, points[i].y);
+            }
+            ctx.stroke();
+            
+            points.forEach((point, i) => {
+                ctx.fillStyle = isUptrend ? '#00FF88' : '#FF4444';
+                ctx.beginPath();
+                ctx.arc(point.x, point.y, 5, 0, Math.PI * 2);
+                ctx.fill();
+                
+                ctx.fillStyle = '#FFD700';
+                ctx.font = 'bold 12px "Noto Sans JP"';
+                const label = isUptrend ? 
+                    (i % 2 === 0 ? 'HL' : 'HH') :
+                    (i % 2 === 0 ? 'LH' : 'LL');
+                ctx.fillText(label, point.x - 10, point.y - 10);
+            });
+        }
+        
+        const CHECKLIST_KEY = 'fxmaster_checklist';
+        
+        function updateChecklist() {
+            const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+            let count = 0;
+            const states = [];
+            
+            checkboxes.forEach((checkbox, index) => {
+                const item = checkbox.closest('.checklist-item');
+                if (checkbox.checked) {
+                    count++;
+                    item.classList.add('checked');
+                    states.push(true);
+                } else {
+                    item.classList.remove('checked');
+                    states.push(false);
+                }
+            });
+            
+            document.getElementById('checkCount').textContent = count;
+            localStorage.setItem(CHECKLIST_KEY, JSON.stringify(states));
+        }
+        
+        function loadChecklist() {
+            const stored = localStorage.getItem(CHECKLIST_KEY);
+            if (stored) {
+                const states = JSON.parse(stored);
+                const checkboxes = document.querySelectorAll('.checklist-item input[type="checkbox"]');
+                checkboxes.forEach((checkbox, index) => {
+                    if (states[index]) {
+                        checkbox.checked = true;
+                    }
+                });
+                updateChecklist();
+            }
+        }
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeCandles();
+            drawDowTrend('dowUpCanvas', true);
+            drawDowTrend('dowDownCanvas', false);
+            loadChecklist();
+        });
+    </script>
+</body>
+</html>
